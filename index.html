@@ -118,13 +118,13 @@ select{-webkit-appearance:none;appearance:none;background-color:#fff}
 <p style="margin:0 0 14px;font-weight:800;color:#52707a" id="finalMsg">Amazing! You know your Prophets!</p>
 <div class="details" id="finalDetails"></div>
 <div class="rowbtns">
-<button class="bigbtn green" type="button" id="submitBtn" style="margin-top:10px">Submit My Score</button>
+<button class="bigbtn green" type="button" id="submitBtn" style="margin-top:10px" disabled>Sending your score...</button>
 <button class="copybtn" type="button" id="copyBtn">Copy My Score</button>
 <button class="plainbtn" type="button" id="againBtn">Play Again 🔄</button>
 </div>
 <p class="hint" id="copyMsg"></p>
 <p class="hint" id="submitMsg"></p>
-<p class="hint">Tap "Submit My Score" — your score is sent straight to the Nur-ul-Haqq scores sheet. No form to fill!</p>
+<p class="hint">Your score is sent automatically to the Nur-ul-Haqq scores sheet. No form to fill!</p>
 </div>
 
 <p class="note">🖼️ 5 pictures • Guess the Prophet each time!<br />5 படங்கள் • ஒவ்வொரு முறையும் நபியைக் கண்டுபிடி!</p>
@@ -250,11 +250,29 @@ function finish(){
   else { msg = "Good try! Play again and learn more!"; }
   $("finalMsg").innerHTML = msg;
   $("finalDetails").innerHTML = "<b>Name:</b> " + kidName + "<br /><b>Standard:</b> " + kidStd + "<br /><b>Country:</b> " + kidCountry + "<br /><b>Game:</b> " + GAME_NAME + "<br /><b>Score:</b> " + score + " out of 5";
-  var sb = $("submitBtn");
-  sb.disabled = false;
-  sb.innerHTML = "Submit My Score";
-  $("submitMsg").innerHTML = "";
   try { window.scrollTo(0, 0); } catch (e) {}
+  autoSubmit();
+}
+function autoSubmit(){
+  if (submitted) { return; }
+  submitted = true;
+  var btn = $("submitBtn");
+  btn.disabled = true;
+  btn.innerHTML = "Sending your score...";
+  var payload = {key: SHEET_KEY, date: todayStr(), name: kidName, standard: kidStd, country: kidCountry, game: GAME_NAME, score: score + " out of 5"};
+  var qs = "key=" + encodeURIComponent(payload.key)
+    + "&date=" + encodeURIComponent(payload.date)
+    + "&name=" + encodeURIComponent(payload.name)
+    + "&standard=" + encodeURIComponent(payload.standard)
+    + "&country=" + encodeURIComponent(payload.country)
+    + "&game=" + encodeURIComponent(payload.game)
+    + "&score=" + encodeURIComponent(payload.score);
+  var done = function(){ btn.disabled = true; btn.innerHTML = "Submitted \u2713 \u2014 score sent!"; $("submitMsg").innerHTML = "Submitted \u2713 \u2014 score sent!"; };
+  var beacon = function(){ try { var img = new Image(); img.src = SHEET_URL + "?" + qs; } catch (e2) {} done(); };
+  try {
+    fetch(SHEET_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(payload)}).then(function(){ done(); }, function(){ beacon(); });
+    setTimeout(function(){ if (btn.innerHTML === "Sending your score...") { beacon(); } }, 8000);
+  } catch (e) { beacon(); }
 }
 $("startBtn").onclick = function(){
   kidName = $("kidName").value.replace(/^\s+|\s+$/g, "");
@@ -281,27 +299,6 @@ $("nextBtn").onclick = function(){
   current = current + 1;
   renderRound();
   try { window.scrollTo(0, 0); } catch (e) {}
-};
-$("submitBtn").onclick = function(){
-  if (submitted) { return; }
-  submitted = true;
-  var btn = $("submitBtn");
-  btn.disabled = true;
-  btn.innerHTML = "Sending...";
-  var payload = {key: SHEET_KEY, date: todayStr(), name: kidName, standard: kidStd, country: kidCountry, game: GAME_NAME, score: score + " out of 5"};
-  var qs = "key=" + encodeURIComponent(payload.key)
-    + "&date=" + encodeURIComponent(payload.date)
-    + "&name=" + encodeURIComponent(payload.name)
-    + "&standard=" + encodeURIComponent(payload.standard)
-    + "&country=" + encodeURIComponent(payload.country)
-    + "&game=" + encodeURIComponent(payload.game)
-    + "&score=" + encodeURIComponent(payload.score);
-  var done = function(){ btn.innerHTML = "Submitted \u2713"; $("submitMsg").innerHTML = "Submitted \u2713 \u2014 score sent!"; };
-  var beacon = function(){ try { var img = new Image(); img.src = SHEET_URL + "?" + qs; } catch (e2) {} done(); };
-  try {
-    fetch(SHEET_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(payload)}).then(function(){ done(); }, function(){ beacon(); });
-    setTimeout(function(){ if (btn.innerHTML === "Sending...") { beacon(); } }, 8000);
-  } catch (e) { beacon(); }
 };
 $("copyBtn").onclick = function(){
   var text = scoreText();
