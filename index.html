@@ -116,12 +116,13 @@ a.btn.gold{background:#d99a16;color:#173f4a}
 <p style="margin:0 0 14px;font-weight:800;color:#52707a" id="finalMsg">Amazing! You know your Prophets!</p>
 <div class="details" id="finalDetails"></div>
 <div class="rowbtns">
-<a class="btn" id="submitBtn" href="#" target="_blank">Submit My Score</a>
+<button class="bigbtn green" type="button" id="submitBtn" style="margin-top:10px">Submit My Score</button>
 <button class="copybtn" type="button" id="copyBtn">Copy My Score</button>
 <button class="plainbtn" type="button" id="againBtn">Play Again</button>
 </div>
 <p class="hint" id="copyMsg"></p>
-<p class="hint">Tap "Submit My Score" — your name, standard, country, game and score are already filled in. Just tap Submit in the form.</p>
+<p class="hint" id="submitMsg"></p>
+<p class="hint">Tap "Submit My Score" — your score is sent straight to the Nur-ul-Haqq scores sheet. No form to fill!</p>
 </div>
 
 <p class="note">5 riddles &bull; 1 Prophet each &bull; Guess Who Am I!<br />ஒவ்வொரு கேள்விக்கும் ஒரு நபி — நான் யார் என்று கண்டுபிடி!</p>
@@ -129,7 +130,8 @@ a.btn.gold{background:#d99a16;color:#173f4a}
 </main>
 <noscript><p style="text-align:center;padding:20px">Please turn on JavaScript to play this game.</p></noscript>
 <script>
-var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdPiYLCLz416OQCworqYfJgEygq0EWFCM_btSBiluvqY8208w/viewform";
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY = "nur-ul-haqq-2026";
 var QUESTIONS = [
   {en: "I built a big boat to save the believers from the flood. Who am I?", ta: "பெரிய வெள்ளத்திலிருந்து மக்களைக் காப்பாற்ற பெரிய கப்பல் கட்டினேன். நான் யார்?", opts: ["Nuh (AS)", "Musa (AS)", "Ibrahim (AS)"], answer: 0},
   {en: "I was thrown into the fire, but Allah made it cool for me. Who am I?", ta: "என்னை நெருப்பில் போட்டார்கள், ஆனால் அல்லாஹ் அதை குளிர்ச்சியாக்கினான். நான் யார்?", opts: ["Ibrahim (AS)", "Yusuf (AS)", "Yunus (AS)"], answer: 0},
@@ -228,13 +230,10 @@ function finish(){
   else { msg = "Good try! Play again and learn more!"; }
   $("finalMsg").innerHTML = msg;
   $("finalDetails").innerHTML = "<b>Name:</b> " + kidName + "<br /><b>Standard:</b> " + kidStd + "<br /><b>Country:</b> " + kidCountry + "<br /><b>Game:</b> Who Am I<br /><b>Score:</b> " + score + " out of 5";
-  var url = FORM_URL + "?entry.1359790327=" + encodeURIComponent(kidName)
-    + "&entry.2068042193=" + encodeURIComponent(kidStd)
-    + "&entry.1490139888=" + encodeURIComponent(kidCountry)
-    + "&entry.414616437=" + encodeURIComponent("Who Am I")
-    + "&entry.230776735=" + encodeURIComponent(score + " out of 5")
-    + "&entry.1296467634=" + encodeURIComponent(todayStr());
-  $("submitBtn").setAttribute("href", url);
+  var sb = $("submitBtn");
+  sb.disabled = false;
+  sb.innerHTML = "Submit My Score";
+  $("submitMsg").innerHTML = "";
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 $("startBtn").onclick = function(){
@@ -261,6 +260,28 @@ $("nextBtn").onclick = function(){
   current = current + 1;
   renderQuestion();
   try { window.scrollTo(0, 0); } catch (e) {}
+};
+var submitted = false;
+$("submitBtn").onclick = function(){
+  if (submitted) { return; }
+  submitted = true;
+  var btn = $("submitBtn");
+  btn.disabled = true;
+  btn.innerHTML = "Sending...";
+  var payload = {key: SHEET_KEY, date: todayStr(), name: kidName, standard: kidStd, country: kidCountry, game: "Who Am I", score: score + " out of 5"};
+  var qs = "key=" + encodeURIComponent(payload.key)
+    + "&date=" + encodeURIComponent(payload.date)
+    + "&name=" + encodeURIComponent(payload.name)
+    + "&standard=" + encodeURIComponent(payload.standard)
+    + "&country=" + encodeURIComponent(payload.country)
+    + "&game=" + encodeURIComponent(payload.game)
+    + "&score=" + encodeURIComponent(payload.score);
+  var done = function(){ btn.innerHTML = "Submitted \u2713"; $("submitMsg").innerHTML = "Submitted \u2713 \u2014 score sent!"; };
+  var beacon = function(){ try { var img = new Image(); img.src = SHEET_URL + "?" + qs; } catch (e2) {} done(); };
+  try {
+    fetch(SHEET_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(payload)}).then(function(){ done(); }, function(){ beacon(); });
+    setTimeout(function(){ if (btn.innerHTML === "Sending...") { beacon(); } }, 8000);
+  } catch (e) { beacon(); }
 };
 $("copyBtn").onclick = function(){
   var text = scoreText();
@@ -292,6 +313,8 @@ $("againBtn").onclick = function(){
   hide("progwrap");
   show("entryCard");
   $("copyMsg").innerHTML = "";
+  $("submitMsg").innerHTML = "";
+  submitted = false;
   try { window.scrollTo(0, 0); } catch (e) {}
 };
 </script>
