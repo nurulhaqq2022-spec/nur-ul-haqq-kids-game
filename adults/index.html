@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef6f1"><meta name="color-scheme" content="light">
+<title>Nur-ul-Haqq Adults Event — Hadith &amp; Seerah Quiz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#eef6f1,#dcefe4);color:#17352a;padding-bottom:24px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}.head{text-align:center}
+.logo{background:#14634f;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}.logo .name{font-size:22px;font-weight:900;letter-spacing:1px}.logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#cdeadd}
+h1{font-size:30px;margin:16px 0 4px;color:#14634f}.tag{font-size:20px;font-weight:900;color:#1d7a5f;margin:0}.tag2{font-weight:700;color:#46685a;line-height:1.6}
+.card{background:#fff;border:1px solid #bcdccf;border-radius:22px;box-shadow:0 8px 24px rgba(23,53,42,.1);padding:22px;margin-top:18px}
+.hidden{display:none!important}label{display:block;font-weight:800;margin:14px 0 6px}
+input{width:100%;padding:14px;border:2px solid #bcdccf;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#14634f;color:#fff;font-weight:900;font-size:19px;cursor:pointer;min-height:56px}
+.bigbtn.green{background:#1e8a4c}.plainbtn{background:#fff;border:2px solid #bcdccf;color:#17352a}
+.scorebar{display:flex;justify-content:space-between;background:#fff;border:2px solid #bcdccf;border-radius:14px;padding:10px 14px;font-weight:900;margin-top:18px}
+.progress{height:12px;background:#d3e9de;border-radius:99px;margin-top:12px;overflow:hidden}.progress div{height:12px;background:#1d7a5f;width:0}
+.qnum{text-align:center;font-weight:900;color:#1d7a5f;letter-spacing:1px}
+.prompt{text-align:center;font-size:23px;font-weight:900;color:#14634f;line-height:1.45;margin:16px 0 4px}.prompt2{text-align:center;font-size:19px;font-weight:800;color:#46685a;line-height:1.6;margin:0 0 8px}
+.opt{display:block;width:100%;margin:12px 0;padding:16px;border:3px solid #bcdccf;border-radius:18px;background:#fff;font-weight:900;font-size:20px;color:#17352a;cursor:pointer;min-height:56px;text-align:center}
+.opt small{display:block;font-size:17px;color:#46685a;margin-top:2px}.opt.correct{border-color:#1e8a4c;background:#e6f7ec}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.feedback{text-align:center;font-weight:900;font-size:20px;min-height:30px}.result{text-align:center}
+.bignum{font-size:52px;font-weight:900;color:#14634f}.bigstars{font-size:40px;letter-spacing:4px}
+.details{background:#eef6f1;border:2px solid #bcdccf;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
+.hint{font-size:14px;color:#46685a;text-align:center;line-height:1.6}.foot{text-align:center;font-weight:900;color:#14634f;margin-top:22px;line-height:1.6}
+.exampleAns{background:#e6f7ec;border:3px solid #1e8a4c;border-radius:18px;padding:18px;font-weight:900;font-size:23px;text-align:center;line-height:1.5}
+</style></head><body><main>
+<div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA</div></div>
+<h1>Nur-ul-Haqq Adults Event</h1><p class="tag">📖 Hadith &amp; Seerah Quiz</p>
+<p class="tag2">Read each question and choose the correct answer.<br>ஒவ்வொரு கேள்வியையும் படித்து சரியான பதிலைத் தேர்ந்தெடுங்கள்.</p></div>
+
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span id="starNow">☆☆☆☆☆</span></div>
+<div class="progress hidden" id="progwrap"><div id="prog"></div></div>
+
+<div class="card" id="entryCard"><h2 style="color:#14634f;margin:0">Assalaamu Alaikum, sister 🤲</h2>
+<p style="color:#46685a;font-weight:700;line-height:1.6">First, tell us about you / முதலில் உங்கள் விவரங்களை எழுதுங்கள்</p>
+<label>Your Name / உங்கள் பெயர்</label><input type="text" id="adultName" placeholder="e.g. Fathima" autocomplete="off">
+<label>Country / நாடு</label><input type="text" id="adultCountry" placeholder="e.g. India" autocomplete="off">
+<p class="hint">No sign-up needed. Your score is sent automatically at the end.<br>இறுதியில் உங்கள் மதிப்பெண் தானாகவே அனுப்பப்படும்.</p>
+<button class="bigbtn" id="startBtn">▶ Start the Quiz</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
+
+<div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE<br>எடுத்துக்காட்டு — மதிப்பெண்ணில் சேராது</div>
+<div class="prompt">Who was the first wife of Prophet Muhammad (pbuh)?</div>
+<p class="prompt2">ரசூலுல்லாஹ் (ஸல்) அவர்களின் முதல் மனைவி யார்?</p>
+<div class="exampleAns">Khadijah (ra) ✓<br><small>கதீஜா (ரலி)</small></div>
+<p class="hint">Read the question, then tap the correct answer. Ready?<br>கேள்வியைப் படித்து, சரியான பதிலைத் தட்டுங்கள். தயாரா?</p>
+<button class="bigbtn" id="exampleNext">Start 5 Questions ▶</button></div>
+
+<div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
+<div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
+<div id="options"></div><div class="feedback" id="feedback"></div>
+<button class="bigbtn hidden" id="nextBtn">Next Question ▶</button></div>
+
+<div class="card hidden result" id="resultCard"><h2 style="color:#14634f">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
+<p id="finalMsg" style="font-weight:800;color:#46685a;line-height:1.6"></p><div class="details" id="finalDetails"></div>
+<button class="bigbtn green" id="submitBtn" disabled>Sending your score...</button>
+<button class="bigbtn" id="copyBtn">Copy My Score</button>
+<button class="bigbtn plainbtn" id="againBtn">Play Again 🔄</button>
+<p class="hint" id="copyMsg"></p><p class="hint">Your score is sent automatically. No form to fill!</p></div>
+
+<div class="foot">SISTERS ONLY CLASSES | +91 73587 50607<br><small>Nur-ul-Haqq Online Madrasa</small></div>
+</main><noscript><p style="text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY="nur-ul-haqq-2026";var GAME_NAME="Adults Hadith Seerah Quiz";
+var QUESTIONS=[
+{qEn:"Which Surah was revealed first?",qTa:"முதல் வஹீ இறங்கிய சூரா எது?",answer:{en:"Surah Al-Alaq",ta:"சூரா அல்-அலக்"},wrong:[{en:"Surah Al-Fatiha",ta:"சூரா அல்-ஃபாத்திஹா"},{en:"Surah Al-Ikhlas",ta:"சூரா அல்-இக்லாஸ்"}]},
+{qEn:"Where is Masjid Quba?",qTa:"மஸ்ஜித் குபா எங்கே இருக்கிறது?",answer:{en:"Madinah",ta:"மதீனா"},wrong:[{en:"Makkah",ta:"மக்கா"},{en:"Taif",ta:"தாயிஃப்"}]},
+{qEn:"What is the first Hadith in Sahih al-Bukhari about?",qTa:"ஸஹீஹ் அல்-புகாரியின் முதல் ஹதீஸ் எதைப் பற்றியது?",answer:{en:"Niyyah (intention)",ta:"நிய்யத் (எண்ணம்)"},wrong:[{en:"Fasting",ta:"நோன்பு"},{en:"Zakat",ta:"ஜகாத்"}]},
+{qEn:"When can Tayammum be done?",qTa:"தயம்மும் எப்போது செய்யலாம்?",answer:{en:"When there is no water",ta:"தண்ணீர் இல்லாத போது"},wrong:[{en:"Even when water is available",ta:"தண்ணீர் இருந்தும்"},{en:"Anytime",ta:"எப்போதும்"}]},
+{qEn:"Which Surah should be read on Jumu'ah day?",qTa:"ஜுமுஆ நாளில் படிக்க வேண்டிய சூரா எது?",answer:{en:"Surah Al-Kahf",ta:"சூரா அல்-கஹ்ஃப்"},wrong:[{en:"Surah Al-Mulk",ta:"சூரா அல்-முல்க்"},{en:"Surah Yasin",ta:"சூரா யாஸீன்"}]}];
+var questions=[],current=0,score=0,adultName="",adultCountry="",submitted=false;
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s}
+function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(current*20)+"%"}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function render(){var r=questions[current],opts=shuffle([{p:r.answer,ok:true},{p:r.wrong[0],ok:false},{p:r.wrong[1],ok:false}]);r._opts=opts;
+$("qnum").textContent="QUESTION "+(current+1)+" OF 5";$("qEn").textContent=r.qEn;$("qTa").textContent=r.qTa;
+$("feedback").textContent="";hide("nextBtn");var box=$("options");box.innerHTML="";
+opts.forEach(function(o,idx){var b=document.createElement("button");b.className="opt";b.innerHTML=o.p.en+"<small>"+o.p.ta+"</small>";b.onclick=function(){choose(idx)};box.appendChild(b)});update()}
+function choose(idx){var r=questions[current],btns=$("options").getElementsByTagName("button");
+for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+if(r._opts[idx].ok){score++;btns[idx].className="opt correct";$("feedback").textContent="⭐ MashaAllah! Correct!";$("feedback").style.color="#1e8a4c"}
+else{btns[idx].className="opt wrong";for(var i=0;i<btns.length;i++)if(r._opts[i].ok)btns[i].className="opt correct";
+$("feedback").textContent="Good try! Correct answer: "+r.answer.en;$("feedback").style.color="#c0392b"}
+update();$("prog").style.width=((current+1)*20)+"%";
+$("nextBtn").textContent=current===questions.length-1?"See My Score ⭐":"Next Question ▶";show("nextBtn")}
+function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
+$("finalScore").textContent=score+" out of 5";var s="";for(var i=0;i<5;i++)s+=i<score?"⭐":"☆";$("bigStars").textContent=s;
+$("finalMsg").textContent=score===5?"Amazing! Barakallahu feeki!":score>=3?"Well done! Keep learning!":"Good try! Play again and learn more!";
+$("finalDetails").innerHTML="<b>Name:</b> "+adultName+"<br><b>Country:</b> "+adultCountry+"<br><b>Game:</b> "+GAME_NAME+"<br><b>Score:</b> "+score+" out of 5";
+window.scrollTo(0,0);autoSubmit()}
+function autoSubmit(){if(submitted)return;submitted=true;var btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending your score...";
+var payload={key:SHEET_KEY,date:today(),name:adultName,standard:"Adult",country:adultCountry,game:GAME_NAME,score:score+" out of 5"};
+var qs=Object.keys(payload).map(function(k){return k+"="+encodeURIComponent(payload[k])}).join("&");
+var done=function(){btn.textContent="Submitted ✓ — score sent!"};
+var beacon=function(){try{new Image().src=SHEET_URL+"?"+qs}catch(e){}done()};
+try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(done,beacon);
+setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
+$("startBtn").onclick=function(){adultName=$("adultName").value.trim();adultCountry=$("adultCountry").value.trim();
+if(!adultName||!adultCountry){$("entryError").textContent="Please fill in your name and country first.";return}
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
+$("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");
+questions=shuffle(QUESTIONS);current=0;score=0;submitted=false;render();window.scrollTo(0,0)};
+$("nextBtn").onclick=function(){if(current===questions.length-1){finish();return}current++;render();window.scrollTo(0,0)};
+$("copyBtn").onclick=function(){var t="Assalamu alaikum! I am "+adultName+", "+adultCountry+". Adults Hadith Seerah Quiz score: "+score+" out of 5.";
+if(navigator.clipboard)navigator.clipboard.writeText(t);$("copyMsg").textContent="Score copied!"};
+$("againBtn").onclick=function(){hide("resultCard");hide("scorebar");hide("progwrap");show("entryCard");submitted=false;score=0;current=0;window.scrollTo(0,0)};
+</script></body></html>
