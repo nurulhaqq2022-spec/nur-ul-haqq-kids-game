@@ -14,50 +14,50 @@ html{-webkit-text-size-adjust:100%;background:#fff7e8}
 body{margin:0;color:#173f4a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:#fff7e8;background:linear-gradient(180deg,#fff7e8,#eaf6f0);padding-bottom:24px}
 main{max-width:640px;margin:0 auto;padding:18px 16px 30px}
 button,input,select{font:inherit}
-button,a.btn{touch-action:manipulation}
-button,a.btn{min-height:52px}
+button{touch-action:manipulation;min-height:56px}
 a:focus,button:focus,input:focus,select:focus{outline:3px solid #d99a16;outline-offset:2px}
 .head{text-align:center;padding:8px 0 4px}
-.logo{background:#0d5561;color:#ffffff;border-radius:18px;padding:12px 16px;display:inline-block}
+.logo{background:#0d5561;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}
 .logo .name{font-size:22px;font-weight:900;letter-spacing:1px;line-height:1.2}
 .logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#ffe9a8}
 h1{font-size:34px;line-height:1.1;margin:16px 0 4px;color:#0d5561}
-.tag{margin:0 0 6px;font-size:16px;font-weight:700;color:#52707a}
-.tag2{margin:0;font-size:15px;color:#52707a}
-.card{background:#ffffff;border:1px solid #e5d9b8;border-radius:22px;box-shadow:0 8px 24px rgba(23,63,74,.10);padding:22px;margin-top:18px}
+.tag{margin:0 0 6px;font-size:20px;font-weight:900;color:#d99a16}
+.tag2{margin:0;font-size:16px;font-weight:700;color:#52707a}
+.card{background:#fff;border:1px solid #e5d9b8;border-radius:22px;box-shadow:0 8px 24px rgba(23,63,74,.10);padding:22px;margin-top:18px}
 .hidden{display:none !important}
-label{display:block;font-weight:800;margin:14px 0 6px;font-size:15px}
-input[type=text],select{width:100%;padding:13px 12px;border:2px solid #cfe2e4;border-radius:12px;background:#fff;color:#173f4a}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:16px}
+input[type=text],select{width:100%;padding:14px 12px;border:2px solid #cfe2e4;border-radius:12px;background:#fff;color:#173f4a;font-size:17px}
 select{-webkit-appearance:none;appearance:none;background-color:#fff}
 .hint{font-size:13px;color:#52707a;margin:8px 0 0}
-.bigbtn{display:block;width:100%;margin-top:20px;padding:14px 16px;border:0;border-radius:14px;background:#0d5561;color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#0d5561;color:#fff;font-weight:900;font-size:20px;cursor:pointer}
 .bigbtn.green{background:#1e8a4c}
-.bigbtn.gold{background:#d99a16;color:#173f4a}
 .scorebar{display:flex;justify-content:space-between;align-items:center;background:#eaf6f0;border:2px solid #bfe3cf;border-radius:14px;padding:10px 14px;font-weight:900;font-size:17px;margin-top:18px}
-.scorebar .stars{font-size:20px;letter-spacing:2px}
-.progress{height:10px;background:#e5e5e5;border-radius:99px;margin-top:12px;overflow:hidden}
-.progress div{height:10px;background:#1e8a4c;width:0}
-.qnum{font-size:14px;font-weight:900;color:#d99a16;letter-spacing:1px}
-.qtext{text-align:center;font-size:21px;font-weight:900;margin:6px 0 4px;color:#0d5561}
-.qsub{text-align:center;font-size:15px;color:#52707a;margin:0 0 14px}
-.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 14px;border:2px solid #cfe2e4;border-radius:14px;background:#fff;font-weight:800;font-size:17px;color:#173f4a;cursor:pointer}
+.scorebar .stars{font-size:20px;letter-spacing:2px;color:#d99a16}
+.progress{height:12px;background:#e5e5e5;border-radius:99px;margin-top:12px;overflow:hidden}
+.progress div{height:12px;background:#1e8a4c;width:0}
+.qnum{font-size:15px;font-weight:900;color:#d99a16;letter-spacing:1px;text-align:center}
+.scene{border-radius:22px;padding:34px 10px 28px;margin:14px 0 6px;text-align:center;border:3px solid rgba(255,255,255,.7)}
+.scene .emoji{font-size:92px;line-height:1.15;letter-spacing:6px}
+.scene .caption{font-size:19px;font-weight:900;color:#173f4a;margin-top:10px}
+.prompt{text-align:center;font-size:24px;font-weight:900;margin:14px 0 4px;color:#0d5561}
+.prompt2{text-align:center;font-size:19px;font-weight:800;color:#52707a;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:center;margin:12px 0;padding:18px 14px;border:3px solid #cfe2e4;border-radius:18px;background:#fff;font-weight:900;font-size:22px;color:#173f4a;cursor:pointer}
+.opt small{display:block;font-size:18px;color:#52707a;margin-top:2px}
 .opt.correct{border-color:#1e8a4c;background:#e6f7ec}
-.opt.wrong{border-color:#c0392b;background:#fdecea}
-.opt:disabled{cursor:default}
-.feedback{text-align:center;font-weight:900;font-size:17px;min-height:26px;margin:8px 0 0}
-.nextbtn{margin-top:10px}
+.opt.wrong{border-color:#c0392b;background:#fdecea;animation:shake .45s}
+.opt:disabled{cursor:default;opacity:.92}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px;margin:10px 0 0}
+.nextbtn{margin-top:12px}
 .result{text-align:center}
-.bignum{font-size:52px;font-weight:900;color:#0d5561;line-height:1;margin:8px 0 2px}
-.bigstars{font-size:38px;letter-spacing:4px;margin:6px 0}
+.bignum{font-size:56px;font-weight:900;color:#0d5561;line-height:1;margin:8px 0 2px}
+.bigstars{font-size:42px;letter-spacing:4px;margin:6px 0;color:#d99a16}
 .details{background:#fff7e8;border:2px solid #e5d9b8;border-radius:14px;padding:14px;text-align:left;font-size:16px;line-height:1.7}
 .details b{color:#0d5561}
 .rowbtns{margin-top:14px}
-.rowbtns a,.rowbtns button{margin-top:10px}
-a.btn{display:block;text-align:center;text-decoration:none;padding:14px 16px;border-radius:14px;background:#1e8a4c;color:#fff;font-weight:900;font-size:18px}
-a.btn.gold{background:#d99a16;color:#173f4a}
-.copybtn{background:#0d5561;color:#fff;border:0;border-radius:14px;font-weight:900;font-size:17px;width:100%;padding:14px 16px;cursor:pointer}
-.plainbtn{background:#fff;border:2px solid #cfe2e4;color:#173f4a;border-radius:14px;font-weight:900;font-size:17px;width:100%;padding:14px 16px;cursor:pointer}
-.note{text-align:center;font-size:14px;color:#52707a;margin-top:16px;line-height:1.6}
+.copybtn{background:#0d5561;color:#fff;border:0;border-radius:16px;font-weight:900;font-size:18px;width:100%;padding:16px;cursor:pointer;margin-top:10px}
+.plainbtn{background:#fff;border:2px solid #cfe2e4;color:#173f4a;border-radius:16px;font-weight:900;font-size:18px;width:100%;padding:16px;cursor:pointer;margin-top:10px}
+.note{text-align:center;font-size:15px;color:#52707a;margin-top:16px;line-height:1.6;font-weight:700}
 .foot{text-align:center;font-weight:900;color:#0d5561;margin-top:22px;font-size:15px}
 .foot small{display:block;color:#52707a;font-weight:700;margin-top:4px}
 </style>
@@ -67,21 +67,22 @@ a.btn.gold{background:#d99a16;color:#173f4a}
 <div class="head">
 <div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA</div></div>
 <h1>Nur-ul-Haqq Kids Game</h1>
-<p class="tag">Who Am I?</p>
-<p class="tag2">Guess the Prophet from the clue! &bull; நான் யார்?</p>
+<p class="tag">🖼️ Picture Clues!</p>
+<p class="tag2">Look at the picture — guess the Prophet!<br />படத்தைப் பார்த்து நபியைக் கண்டுபிடி!</p>
 </div>
 
-<div class="scorebar hidden" id="scorebar"><span>Score: <span id="scoreNow">0</span> out of 5</span><span class="stars" id="starNow">&#9734;&#9734;&#9734;&#9734;&#9734;</span></div>
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span class="stars" id="starNow">☆☆☆☆☆</span></div>
 <div class="progress hidden" id="progwrap"><div id="prog"></div></div>
 
 <div class="card" id="entryCard">
-<h2 style="margin:0 0 4px;color:#0d5561;font-size:22px">First, tell us about you</h2>
-<p style="margin:0;color:#52707a">முதலில் உன் பெயரை எழுது</p>
+<h2 style="margin:0 0 4px;color:#0d5561;font-size:23px">👋 First, tell us about you</h2>
+<p style="margin:0;color:#52707a;font-weight:700">முதலில் உன் பெயரை எழுது</p>
 <label for="kidName">Kid Name / பெயர்</label>
 <input type="text" id="kidName" placeholder="e.g. Yusra" autocomplete="off" />
 <label for="kidStd">Standard / வகுப்பு</label>
 <select id="kidStd">
 <option value="">Choose your standard</option>
+<option value="KG">KG</option>
 <option value="Std 1">Std 1</option>
 <option value="Std 2">Std 2</option>
 <option value="Std 3">Std 3</option>
@@ -96,58 +97,71 @@ a.btn.gold{background:#d99a16;color:#173f4a}
 <label for="kidCountry">Country / நாடு</label>
 <input type="text" id="kidCountry" placeholder="e.g. India" autocomplete="off" />
 <p class="hint">Your name, standard and country are only used for your score. No sign-up needed.</p>
-<button class="bigbtn" type="button" id="startBtn">Start the Game &#9654;</button>
+<button class="bigbtn" type="button" id="startBtn">▶ Start the Game</button>
 <p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p>
 </div>
 
 <div class="card hidden" id="quizCard">
-<div class="qnum" id="qnum">QUESTION 1 OF 5</div>
-<div class="qtext" id="qtext"></div>
-<p class="qsub" id="qsub"></p>
+<div class="qnum" id="qnum">PICTURE 1 OF 5</div>
+<div class="scene" id="scene"><div class="emoji" id="sceneEmoji"></div><div class="caption" id="sceneCaption"></div></div>
+<div class="prompt">Who is this Prophet?</div>
+<p class="prompt2">இந்த நபி யார்?</p>
 <div id="options"></div>
 <div class="feedback" id="feedback"></div>
-<button class="bigbtn nextbtn hidden" type="button" id="nextBtn">Next Question &#9654;</button>
+<button class="bigbtn nextbtn hidden" type="button" id="nextBtn">Next Picture ▶</button>
 </div>
 
 <div class="card hidden result" id="resultCard">
-<h2 style="margin:0;color:#0d5561;font-size:24px">MashaAllah! You finished!</h2>
-<div class="bigstars" id="bigStars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+<h2 style="margin:0;color:#0d5561;font-size:26px">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars">⭐⭐⭐⭐⭐</div>
 <div class="bignum" id="finalScore">5 out of 5</div>
 <p style="margin:0 0 14px;font-weight:800;color:#52707a" id="finalMsg">Amazing! You know your Prophets!</p>
 <div class="details" id="finalDetails"></div>
 <div class="rowbtns">
 <button class="bigbtn green" type="button" id="submitBtn" style="margin-top:10px">Submit My Score</button>
 <button class="copybtn" type="button" id="copyBtn">Copy My Score</button>
-<button class="plainbtn" type="button" id="againBtn">Play Again</button>
+<button class="plainbtn" type="button" id="againBtn">Play Again 🔄</button>
 </div>
 <p class="hint" id="copyMsg"></p>
 <p class="hint" id="submitMsg"></p>
 <p class="hint">Tap "Submit My Score" — your score is sent straight to the Nur-ul-Haqq scores sheet. No form to fill!</p>
 </div>
 
-<p class="note">5 riddles &bull; 1 Prophet each &bull; Guess Who Am I!<br />ஒவ்வொரு கேள்விக்கும் ஒரு நபி — நான் யார் என்று கண்டுபிடி!</p>
+<p class="note">🖼️ 5 pictures • Guess the Prophet each time!<br />5 படங்கள் • ஒவ்வொரு முறையும் நபியைக் கண்டுபிடி!</p>
 <div class="foot">SISTERS ONLY CLASSES | +91 73587 50607<small>Nur-ul-Haqq Online Madrasa</small></div>
 </main>
 <noscript><p style="text-align:center;padding:20px">Please turn on JavaScript to play this game.</p></noscript>
 <script>
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
 var SHEET_KEY = "nur-ul-haqq-2026";
-var QUESTIONS = [
-  {en: "I built a big boat to save the believers from the flood. Who am I?", ta: "பெரிய வெள்ளத்திலிருந்து மக்களைக் காப்பாற்ற பெரிய கப்பல் கட்டினேன். நான் யார்?", opts: ["Nuh (AS)", "Musa (AS)", "Ibrahim (AS)"], answer: 0},
-  {en: "I was thrown into the fire, but Allah made it cool for me. Who am I?", ta: "என்னை நெருப்பில் போட்டார்கள், ஆனால் அல்லாஹ் அதை குளிர்ச்சியாக்கினான். நான் யார்?", opts: ["Ibrahim (AS)", "Yusuf (AS)", "Yunus (AS)"], answer: 0},
-  {en: "I was swallowed by a big fish and I prayed in the dark. Who am I?", ta: "பெரிய மீன் என்னை விழுங்கியது, இருட்டில் துஆ செய்தேன். நான் யார்?", opts: ["Yunus (AS)", "Musa (AS)", "Isa (AS)"], answer: 0},
-  {en: "I was the first man and the first Prophet. Who am I?", ta: "நான் முதல் மனிதன், முதல் நபி. நான் யார்?", opts: ["Adam (AS)", "Nuh (AS)", "Ibrahim (AS)"], answer: 0},
-  {en: "I led my people across the sea, and the sea split for us. Who am I?", ta: "கடல் பிளந்தது, என் மக்களை அழைத்துச் சென்றேன். நான் யார்?", opts: ["Musa (AS)", "Harun (AS)", "Yusuf (AS)"], answer: 0}
+var GAME_NAME = "Picture Clues - Guess the Prophet";
+var ROUNDS = [
+  {emoji: "\uD83D\uDC33\uD83C\uDF0A", caption: "Big fish in the sea / கடலில் பெரிய மீன்", bg: "#dff2fb", answer: {en: "Yunus (AS)", ta: "யூனுஸ்"}, wrong: [{en: "Musa (AS)", ta: "மூஸா"}, {en: "Isa (AS)", ta: "ஈசா"}]},
+  {emoji: "\uD83D\uDEA2\uD83C\uDF0A\uD83C\uDF27\uFE0F", caption: "Big boat / பெரிய படகு", bg: "#e3f0ff", answer: {en: "Nuh (AS)", ta: "நூஹ்"}, wrong: [{en: "Ibrahim (AS)", ta: "இப்ராஹீம்"}, {en: "Yusuf (AS)", ta: "யூசுஃப்"}]},
+  {emoji: "\uD83D\uDD25\u2744\uFE0F", caption: "Cool fire / குளிர்ந்த நெருப்பு", bg: "#ffe9d6", answer: {en: "Ibrahim (AS)", ta: "இப்ராஹீம்"}, wrong: [{en: "Adam (AS)", ta: "ஆதம்"}, {en: "Yunus (AS)", ta: "யூனுஸ்"}]},
+  {emoji: "\uD83C\uDF0A\u2702\uFE0F\uD83C\uDF0A", caption: "Sea split in two / இரண்டாகப் பிளந்த கடல்", bg: "#dcf5ec", answer: {en: "Musa (AS)", ta: "மூஸா"}, wrong: [{en: "Harun (AS)", ta: "ஹாரூன்"}, {en: "Nuh (AS)", ta: "நூஹ்"}]},
+  {emoji: "\uD83C\uDF33\uD83C\uDF4E", caption: "Garden tree / தோட்ட மரம்", bg: "#eaf7dc", answer: {en: "Adam (AS)", ta: "ஆதம்"}, wrong: [{en: "Ibrahim (AS)", ta: "இப்ராஹீம்"}, {en: "Yusuf (AS)", ta: "யூசுஃப்"}]}
 ];
+var rounds = [];
 var current = 0;
 var score = 0;
 var kidName = "";
 var kidStd = "";
 var kidCountry = "";
+var submitted = false;
 
 function $(id){ return document.getElementById(id); }
 function show(id){ $(id).className = $(id).className.replace(" hidden", ""); if ($(id).className.indexOf("hidden") === 0) { $(id).className = $(id).className.replace("hidden", ""); } }
 function hide(id){ if ($(id).className.indexOf("hidden") === -1) { $(id).className = $(id).className + " hidden"; } }
+function shuffle(arr){
+  var a = arr.slice(0);
+  var i, j, t;
+  for (i = a.length - 1; i > 0; i--) {
+    j = Math.floor(Math.random() * (i + 1));
+    t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 function starString(n){
   var s = "";
   var i;
@@ -168,24 +182,27 @@ function todayStr(){
   return d.getFullYear() + "-" + ms + "-" + ds;
 }
 function scoreText(){
-  return "Assalamu alaikum! I am " + kidName + ", " + kidStd + ", " + kidCountry + ". Who Am I score: " + score + " out of 5.";
+  return "Assalamu alaikum! I am " + kidName + ", " + kidStd + ", " + kidCountry + ". Picture Clues score: " + score + " out of 5.";
 }
-function renderQuestion(){
-  var q = QUESTIONS[current];
+function renderRound(){
+  var r = rounds[current];
+  var opts = shuffle([{p: r.answer, ok: true}, {p: r.wrong[0], ok: false}, {p: r.wrong[1], ok: false}]);
+  r._opts = opts;
   var i;
-  $("qnum").innerHTML = "QUESTION " + (current + 1) + " OF 5";
-  $("qtext").innerHTML = q.en;
-  $("qsub").innerHTML = q.ta;
+  $("qnum").innerHTML = "PICTURE " + (current + 1) + " OF 5";
+  $("scene").style.background = r.bg;
+  $("sceneEmoji").innerHTML = r.emoji;
+  $("sceneCaption").innerHTML = r.caption;
   $("feedback").innerHTML = "";
   hide("nextBtn");
   var box = $("options");
   while (box.firstChild) { box.removeChild(box.firstChild); }
-  for (i = 0; i < q.opts.length; i++) {
+  for (i = 0; i < opts.length; i++) {
     (function(idx){
       var b = document.createElement("button");
       b.type = "button";
       b.className = "opt";
-      b.innerHTML = q.opts[idx];
+      b.innerHTML = opts[idx].p.en + "<small>" + opts[idx].p.ta + "</small>";
       b.onclick = function(){ choose(idx); };
       box.appendChild(b);
     })(i);
@@ -193,30 +210,30 @@ function renderQuestion(){
   updateScore();
 }
 function choose(idx){
-  var q = QUESTIONS[current];
+  var r = rounds[current];
   var box = $("options");
   var btns = box.getElementsByTagName("button");
   var i;
   for (i = 0; i < btns.length; i++) { btns[i].disabled = true; }
-  if (idx === q.answer) {
+  if (r._opts[idx].ok) {
     score = score + 1;
     btns[idx].className = "opt correct";
-    $("feedback").innerHTML = "Correct! MashaAllah! \u2713";
+    $("feedback").innerHTML = "\u2B50 MashaAllah! Correct!";
     $("feedback").style.color = "#1e8a4c";
   } else {
     btns[idx].className = "opt wrong";
-    btns[q.answer].className = "opt correct";
-    $("feedback").innerHTML = "Good try! The answer is " + q.opts[q.answer] + ".";
+    for (i = 0; i < btns.length; i++) { if (r._opts[i].ok) { btns[i].className = "opt correct"; } }
+    $("feedback").innerHTML = "Good try! It is " + r.answer.en + " \u2014 try again next one \uD83D\uDCAA";
     $("feedback").style.color = "#c0392b";
   }
   updateScore();
-  if (current === QUESTIONS.length - 1) {
-    $("nextBtn").innerHTML = "See My Score \u2605";
+  $("prog").style.width = ((current + 1) * 20) + "%";
+  if (current === rounds.length - 1) {
+    $("nextBtn").innerHTML = "See My Score \u2B50";
   } else {
-    $("nextBtn").innerHTML = "Next Question \u25B6";
+    $("nextBtn").innerHTML = "Next Picture \u25B6";
   }
   show("nextBtn");
-  try { window.scrollTo(0, 0); } catch (e) {}
 }
 function finish(){
   var msg;
@@ -224,12 +241,15 @@ function finish(){
   show("resultCard");
   $("prog").style.width = "100%";
   $("finalScore").innerHTML = score + " out of 5";
-  $("bigStars").innerHTML = starString(score);
+  var stars = "";
+  var i;
+  for (i = 0; i < 5; i++) { stars += (i < score) ? "\u2B50" : "\u2606"; }
+  $("bigStars").innerHTML = stars;
   if (score === 5) { msg = "Amazing! You know your Prophets!"; }
   else if (score >= 3) { msg = "Well done! Keep learning!"; }
   else { msg = "Good try! Play again and learn more!"; }
   $("finalMsg").innerHTML = msg;
-  $("finalDetails").innerHTML = "<b>Name:</b> " + kidName + "<br /><b>Standard:</b> " + kidStd + "<br /><b>Country:</b> " + kidCountry + "<br /><b>Game:</b> Who Am I<br /><b>Score:</b> " + score + " out of 5";
+  $("finalDetails").innerHTML = "<b>Name:</b> " + kidName + "<br /><b>Standard:</b> " + kidStd + "<br /><b>Country:</b> " + kidCountry + "<br /><b>Game:</b> " + GAME_NAME + "<br /><b>Score:</b> " + score + " out of 5";
   var sb = $("submitBtn");
   sb.disabled = false;
   sb.innerHTML = "Submit My Score";
@@ -237,38 +257,38 @@ function finish(){
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 $("startBtn").onclick = function(){
-  kidName = $("kidName").value;
+  kidName = $("kidName").value.replace(/^\s+|\s+$/g, "");
   kidStd = $("kidStd").value;
-  kidCountry = $("kidCountry").value;
+  kidCountry = $("kidCountry").value.replace(/^\s+|\s+$/g, "");
   if (kidName === "" || kidStd === "" || kidCountry === "") {
     $("entryError").innerHTML = "Please fill in your name, standard and country first.";
     return;
   }
-  kidName = kidName.replace(/^\s+|\s+$/g, "");
-  kidCountry = kidCountry.replace(/^\s+|\s+$/g, "");
+  $("entryError").innerHTML = "";
   hide("entryCard");
   show("scorebar");
   show("progwrap");
   show("quizCard");
+  rounds = shuffle(ROUNDS);
   current = 0;
   score = 0;
-  renderQuestion();
+  submitted = false;
+  renderRound();
   try { window.scrollTo(0, 0); } catch (e) {}
 };
 $("nextBtn").onclick = function(){
-  if (current === QUESTIONS.length - 1) { finish(); return; }
+  if (current === rounds.length - 1) { finish(); return; }
   current = current + 1;
-  renderQuestion();
+  renderRound();
   try { window.scrollTo(0, 0); } catch (e) {}
 };
-var submitted = false;
 $("submitBtn").onclick = function(){
   if (submitted) { return; }
   submitted = true;
   var btn = $("submitBtn");
   btn.disabled = true;
   btn.innerHTML = "Sending...";
-  var payload = {key: SHEET_KEY, date: todayStr(), name: kidName, standard: kidStd, country: kidCountry, game: "Who Am I", score: score + " out of 5"};
+  var payload = {key: SHEET_KEY, date: todayStr(), name: kidName, standard: kidStd, country: kidCountry, game: GAME_NAME, score: score + " out of 5"};
   var qs = "key=" + encodeURIComponent(payload.key)
     + "&date=" + encodeURIComponent(payload.date)
     + "&name=" + encodeURIComponent(payload.name)
