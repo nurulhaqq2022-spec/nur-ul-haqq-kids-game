@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5"><meta name="color-scheme" content="light">
+<title>Nur-ul-Haqq Kids Game — Guess the Islamic Object</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff0f5,#ffe4ec);color:#4a1730;padding-bottom:24px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}.head{text-align:center}
+.logo{background:#a4133c;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}.logo .name{font-size:22px;font-weight:900;letter-spacing:1px}.logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#ffd6e0}
+h1{font-size:32px;margin:16px 0 4px;color:#a4133c}.tag{font-size:20px;font-weight:900;color:#c9184a;margin:0}.tag2{font-weight:700;color:#7a4a5e}
+.card{background:#fff;border:1px solid #f3c6d3;border-radius:22px;box-shadow:0 8px 24px rgba(74,23,48,.1);padding:22px;margin-top:18px}
+.hidden{display:none!important}label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid #f3c6d3;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#a4133c;color:#fff;font-weight:900;font-size:20px;cursor:pointer;min-height:56px}
+.bigbtn.green{background:#1e8a4c}.plainbtn{background:#fff;border:2px solid #f3c6d3;color:#4a1730}
+.scorebar{display:flex;justify-content:space-between;background:#fff;border:2px solid #f3c6d3;border-radius:14px;padding:10px 14px;font-weight:900;margin-top:18px}
+.progress{height:12px;background:#f8d7e0;border-radius:99px;margin-top:12px;overflow:hidden}.progress div{height:12px;background:#c9184a;width:0}
+.qnum{text-align:center;font-weight:900;color:#c9184a;letter-spacing:1px}
+.scene{border-radius:22px;padding:34px 10px 28px;margin:14px 0;text-align:center}.scene .emoji{font-size:92px;line-height:1.15}
+.prompt{text-align:center;font-size:24px;font-weight:900;color:#a4133c}.prompt2{text-align:center;font-size:19px;font-weight:800;color:#7a4a5e}
+.opt{display:block;width:100%;margin:12px 0;padding:18px;border:3px solid #f3c6d3;border-radius:18px;background:#fff;font-weight:900;font-size:22px;color:#4a1730;cursor:pointer;min-height:56px}
+.opt small{display:block;font-size:18px;color:#7a4a5e}.opt.correct{border-color:#1e8a4c;background:#e6f7ec}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
+.bignum{font-size:52px;font-weight:900;color:#a4133c}.bigstars{font-size:40px;letter-spacing:4px}
+.details{background:#fff0f5;border:2px solid #f3c6d3;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
+.hint{font-size:14px;color:#7a4a5e;text-align:center}.foot{text-align:center;font-weight:900;color:#a4133c;margin-top:22px}
+.exampleAns{background:#e6f7ec;border:3px solid #1e8a4c;border-radius:18px;padding:18px;font-weight:900;font-size:24px;text-align:center}
+</style></head><body><main>
+<div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA</div></div>
+<h1>Nur-ul-Haqq Kids Game</h1><p class="tag">🕌 Guess the Islamic Object!</p>
+<p class="tag2">Look at the picture — what is it?<br>படத்தைப் பார் — இது என்ன?</p></div>
+
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span id="starNow">☆☆☆☆☆</span></div>
+<div class="progress hidden" id="progwrap"><div id="prog"></div></div>
+
+<div class="card" id="entryCard"><h2 style="color:#a4133c;margin:0">👋 First, tell us about you</h2>
+<p style="color:#7a4a5e;font-weight:700">முதலில் உன் பெயரை எழுது</p>
+<label>Kid Name / பெயர்</label><input type="text" id="kidName" placeholder="e.g. Yusra" autocomplete="off">
+<label>Standard / வகுப்பு</label><select id="kidStd"><option value="">Choose your standard</option>
+<option>KG</option><option>Std 1</option><option>Std 2</option><option>Std 3</option><option>Std 4</option><option>Std 5</option><option>Std 6</option><option>Std 7</option><option>Std 8</option><option>Std 9</option><option>Std 10</option></select>
+<label>Country / நாடு</label><input type="text" id="kidCountry" placeholder="e.g. India" autocomplete="off">
+<p class="hint">No sign-up needed. Your score is sent automatically at the end.</p>
+<button class="bigbtn" id="startBtn">▶ Start the Game</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
+
+<div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
+<div class="scene" style="background:#eaf6f0"><div class="emoji">🕌</div></div>
+<div class="prompt">This is a Masjid</div><p class="prompt2">இது ஒரு மஸ்ஜித்</p>
+<div class="exampleAns">Masjid ✓<br><small>மஸ்ஜித்</small></div>
+<p class="hint">See the picture and tap the correct name. Ready?</p>
+<button class="bigbtn" id="exampleNext">Start 5 Questions ▶</button></div>
+
+<div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
+<div class="scene" id="scene"><div class="emoji" id="sceneEmoji"></div></div>
+<div class="prompt">What is this?</div><p class="prompt2">இது என்ன?</p>
+<div id="options"></div><div class="feedback" id="feedback"></div>
+<button class="bigbtn hidden" id="nextBtn">Next Picture ▶</button></div>
+
+<div class="card hidden result" id="resultCard"><h2 style="color:#a4133c">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
+<p id="finalMsg" style="font-weight:800;color:#7a4a5e"></p><div class="details" id="finalDetails"></div>
+<button class="bigbtn green" id="submitBtn" disabled>Sending your score...</button>
+<button class="bigbtn" id="copyBtn">Copy My Score</button>
+<button class="bigbtn plainbtn" id="againBtn">Play Again 🔄</button>
+<p class="hint" id="copyMsg"></p><p class="hint">Your score is sent automatically. No form to fill!</p></div>
+
+<div class="foot">SISTERS ONLY CLASSES | +91 73587 50607<br><small>Nur-ul-Haqq Online Madrasa</small></div>
+</main><noscript><p style="text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY="nur-ul-haqq-2026";var GAME_NAME="Guess the Islamic Object";
+var ROUNDS=[
+{emoji:"📿",bg:"#ffe4ec",answer:{en:"Tasbih",ta:"தஸ்பீஹ்"},wrong:[{en:"Necklace",ta:"நெக்லஸ்"},{en:"Chain",ta:"சங்கிலி"}]},
+{emoji:"🕋",bg:"#e8e4f5",answer:{en:"Kaaba",ta:"கஅபா"},wrong:[{en:"Masjid Nabawi",ta:"மஸ்ஜித் நபவி"},{en:"Dome",ta:"குவிமாடம்"}]},
+{emoji:"🌙",bg:"#dff2fb",answer:{en:"Ramadan Moon",ta:"ரமலான் நிலவு"},wrong:[{en:"Sun",ta:"சூரியன்"},{en:"Cloud",ta:"மேகம்"}]},
+{emoji:"📖",bg:"#eaf7dc",answer:{en:"Quran",ta:"குர்ஆன்"},wrong:[{en:"Story Book",ta:"கதை புத்தகம்"},{en:"Notebook",ta:"நோட்டு புத்தகம்"}]},
+{emoji:"🧕",bg:"#ffe9d6",answer:{en:"Hijab",ta:"ஹிஜாப்"},wrong:[{en:"Cap",ta:"தொப்பி"},{en:"Scarf",ta:"ஸ்கார்ஃப்"}]}];
+var rounds=[],current=0,score=0,kidName="",kidStd="",kidCountry="",submitted=false;
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s}
+function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(current*20)+"%"}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function render(){var r=rounds[current],opts=shuffle([{p:r.answer,ok:true},{p:r.wrong[0],ok:false},{p:r.wrong[1],ok:false}]);r._opts=opts;
+$("qnum").textContent="PICTURE "+(current+1)+" OF 5";$("scene").style.background=r.bg;$("sceneEmoji").textContent=r.emoji;
+$("feedback").textContent="";hide("nextBtn");var box=$("options");box.innerHTML="";
+opts.forEach(function(o,idx){var b=document.createElement("button");b.className="opt";b.innerHTML=o.p.en+"<small>"+o.p.ta+"</small>";b.onclick=function(){choose(idx)};box.appendChild(b)});update()}
+function choose(idx){var r=rounds[current],btns=$("options").getElementsByTagName("button");
+for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+if(r._opts[idx].ok){score++;btns[idx].className="opt correct";$("feedback").textContent="⭐ MashaAllah! Correct!";$("feedback").style.color="#1e8a4c"}
+else{btns[idx].className="opt wrong";for(var i=0;i<btns.length;i++)if(r._opts[i].ok)btns[i].className="opt correct";
+$("feedback").textContent="Good try! It is "+r.answer.en+" 💪";$("feedback").style.color="#c0392b"}
+update();$("prog").style.width=((current+1)*20)+"%";
+$("nextBtn").textContent=current===rounds.length-1?"See My Score ⭐":"Next Picture ▶";show("nextBtn")}
+function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
+$("finalScore").textContent=score+" out of 5";var s="";for(var i=0;i<5;i++)s+=i<score?"⭐":"☆";$("bigStars").textContent=s;
+$("finalMsg").textContent=score===5?"Amazing! You know them all!":score>=3?"Well done! Keep learning!":"Good try! Play again and learn more!";
+$("finalDetails").innerHTML="<b>Name:</b> "+kidName+"<br><b>Standard:</b> "+kidStd+"<br><b>Country:</b> "+kidCountry+"<br><b>Game:</b> "+GAME_NAME+"<br><b>Score:</b> "+score+" out of 5";
+window.scrollTo(0,0);autoSubmit()}
+function autoSubmit(){if(submitted)return;submitted=true;var btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending your score...";
+var payload={key:SHEET_KEY,date:today(),name:kidName,standard:kidStd,country:kidCountry,game:GAME_NAME,score:score+" out of 5"};
+var qs=Object.keys(payload).map(function(k){return k+"="+encodeURIComponent(payload[k])}).join("&");
+var done=function(){btn.textContent="Submitted ✓ — score sent!"};
+var beacon=function(){try{new Image().src=SHEET_URL+"?"+qs}catch(e){}done()};
+try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(done,beacon);
+setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
+$("startBtn").onclick=function(){kidName=$("kidName").value.trim();kidStd=$("kidStd").value;kidCountry=$("kidCountry").value.trim();
+if(!kidName||!kidStd||!kidCountry){$("entryError").textContent="Please fill in your name, standard and country first.";return}
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
+$("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");
+rounds=shuffle(ROUNDS);current=0;score=0;submitted=false;render();window.scrollTo(0,0)};
+$("nextBtn").onclick=function(){if(current===rounds.length-1){finish();return}current++;render();window.scrollTo(0,0)};
+$("copyBtn").onclick=function(){var t="Assalamu alaikum! I am "+kidName+", "+kidStd+", "+kidCountry+". Guess the Islamic Object score: "+score+" out of 5.";
+if(navigator.clipboard)navigator.clipboard.writeText(t);$("copyMsg").textContent="Score copied!"};
+$("againBtn").onclick=function(){hide("resultCard");hide("scorebar");hide("progwrap");show("entryCard");submitted=false;score=0;current=0;window.scrollTo(0,0)};
+</script></body></html>
