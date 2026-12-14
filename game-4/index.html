@@ -20,7 +20,7 @@ input,select{width:100%;padding:14px;border:2px solid #bfdbfe;border-radius:12px
 .opt{display:block;width:100%;margin:12px 0;padding:18px 14px;border:3px solid #bfdbfe;border-radius:18px;background:#f0f6ff;font:inherit;font-size:21px;font-weight:900;color:#1e3a5f;cursor:pointer;min-height:64px}
 .opt small{display:block;font-size:18px;font-weight:800;color:#3b5bdb;margin-top:4px}
 .opt.correct{border-color:#1e8a4c;background:#e6f7ec}.opt.wrong{border-color:#c0392b;background:#fdecea}
-.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
+.answerbox{text-align:center;border:3px solid #1e8a4c;background:#e6f7ec;border-radius:18px;padding:22px 14px;margin:14px 0;font-size:30px;font-weight:900;color:#1e8a4c}.answerbox small{display:block;font-size:24px;margin-top:6px}.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
 .bignum{font-size:52px;font-weight:900;color:#1d4ed8}.bigstars{font-size:40px;letter-spacing:4px}
 .details{background:#e8f0fe;border:2px solid #bfdbfe;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
 .hint{font-size:14px;color:#3b5bdb;text-align:center}.foot{text-align:center;font-weight:900;color:#1d4ed8;margin-top:22px}
@@ -41,8 +41,9 @@ input,select{width:100%;padding:14px;border:2px solid #bfdbfe;border-radius:12px
 <div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
 <div class="emoji">🌟</div>
 <div class="prompt">What should we say when we start something?</div><p class="prompt2">நாம் ஏதாவது தொடங்கும்போது என்ன கூற வேண்டும்?</p>
-<div id="exampleOpts"></div><div class="feedback" id="exampleFeedback"></div>
-<button class="bigbtn hidden" id="exampleNext">Start 5 Questions ▶</button></div>
+<div class="answerbox">✓ Bismillah<small>பிஸ்மில்லாஹ்</small></div>
+<p class="hint" style="font-weight:800">We say Bismillah! / நாம் பிஸ்மில்லாஹ் என்று கூற வேண்டும்!</p>
+<button class="bigbtn" id="exampleNext">Start 5 Questions ▶</button></div>
 <div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
 <div class="emoji" id="qEmoji"></div>
 <div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
@@ -112,12 +113,7 @@ try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/
 setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
 $("startBtn").onclick=function(){kidName=$("kidName").value.trim();kidStd=$("kidStd").value;kidCountry=$("kidCountry").value.trim();
 if(!kidName||!kidStd||!kidCountry){$("entryError").textContent="Please fill in your name, standard and country first.";return}
-hide("entryCard");show("exampleCard");window.scrollTo(0,0);
-makeOpts($("exampleOpts"),EXAMPLE,function(o,b,box){b._ok=o.ok;mark(box,b);
-var btns=box.getElementsByTagName("button");
-for(var i=0;i<btns.length;i++){if(btns[i].textContent.indexOf("Bismillah")===0)btns[i].className="opt correct"}
-$("exampleFeedback").textContent=o.ok?"⭐ Correct! We say Bismillah!":"Good try! We say Bismillah!";
-$("exampleFeedback").style.color=o.ok?"#1e8a4c":"#c0392b";show("exampleNext")})};
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
 $("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");
 questions=shuffle(QUESTIONS);current=0;score=0;submitted=false;render();window.scrollTo(0,0)};
 $("nextBtn").onclick=function(){if(current===questions.length-1){finish();return}current++;render();window.scrollTo(0,0)};
