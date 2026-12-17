@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8f8ee"><meta name="color-scheme" content="light">
+<title>Nur-ul-Haqq Kids Game — Quran Animals</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e8f8ee,#cdeed8);color:#123d28;padding-bottom:24px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}.head{text-align:center}
+.logo{background:#15803d;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}.logo .name{font-size:22px;font-weight:900;letter-spacing:1px}.logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#bbf7d0}
+h1{font-size:32px;margin:16px 0 4px;color:#166534}.tag{font-size:26px;font-weight:900;color:#15803d;margin:0}.tag2{font-weight:700;color:#2f7a4d;font-size:20px}
+.card{background:#fff;border:1px solid #86c79b;border-radius:22px;box-shadow:0 8px 24px rgba(120,70,10,.12);padding:22px;margin-top:18px}
+.hidden{display:none!important}label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid #86c79b;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#15803d;color:#fff;font-weight:900;font-size:20px;cursor:pointer;min-height:56px}
+.bigbtn.green{background:#1e8a4c}.plainbtn{background:#fff;border:2px solid #86c79b;color:#123d28}
+.scorebar{display:flex;justify-content:space-between;background:#fff;border:2px solid #86c79b;border-radius:14px;padding:10px 14px;font-weight:900;margin-top:18px}
+.progress{height:12px;background:#cdeed8;border-radius:99px;margin-top:12px;overflow:hidden}.progress div{height:12px;background:#16a34a;width:0}
+.qnum{text-align:center;font-weight:900;color:#15803d;letter-spacing:1px}
+.emoji{text-align:center;font-size:84px;line-height:1.2;margin:8px 0}
+.prompt{text-align:center;font-size:24px;font-weight:900;color:#166534;margin:6px 0}.prompt2{text-align:center;font-size:20px;font-weight:800;color:#2f7a4d;margin:6px 0 14px}
+.opt{display:block;width:100%;margin:12px 0;padding:16px 14px;border:3px solid #86c79b;border-radius:18px;background:#f2fbf5;font:inherit;font-size:22px;font-weight:900;color:#123d28;cursor:pointer;min-height:76px}
+.opt .pic{display:block;font-size:52px;line-height:1.15}
+.opt small{display:block;font-size:19px;font-weight:800;color:#2f7a4d;margin-top:2px}
+.opt.correct{border-color:#1e8a4c;background:#e6f7ec}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.answerbox{text-align:center;border:3px solid #1e8a4c;background:#e6f7ec;border-radius:18px;padding:22px 14px;margin:14px 0;font-size:34px;font-weight:900;color:#1e8a4c}.answerbox small{display:block;font-size:24px;margin-top:6px}.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
+.bignum{font-size:52px;font-weight:900;color:#166534}.bigstars{font-size:40px;letter-spacing:4px}
+.details{background:#e8f8ee;border:2px solid #86c79b;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
+.hint{font-size:14px;color:#2f7a4d;text-align:center}.foot{text-align:center;font-weight:900;color:#166534;margin-top:22px}
+</style></head><body><main>
+<div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA</div></div>
+<h1>Nur-ul-Haqq Kids Game</h1><p class="tag">🐾 Quran Animals</p>
+<p class="tag2">குர்ஆனில் வரும் விலங்குகள்</p></div>
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span id="starNow">☆☆☆☆☆</span></div>
+<div class="progress hidden" id="progwrap"><div id="prog"></div></div>
+<div class="card" id="entryCard"><h2 style="color:#166534;margin:0">👋 First, tell us about you</h2>
+<p style="color:#2f7a4d;font-weight:700">முதலில் உன் பெயரை எழுது</p>
+<label>Kid Name / பெயர்</label><input type="text" id="kidName" placeholder="e.g. Yusra" autocomplete="off">
+<label>Standard / வகுப்பு</label><select id="kidStd"><option value="">Choose your standard</option>
+<option>KG</option><option>Std 1</option><option>Std 2</option><option>Std 3</option><option>Std 4</option><option>Std 5</option><option>Std 6</option><option>Std 7</option><option>Std 8</option><option>Std 9</option><option>Std 10</option></select>
+<label>Country / நாடு</label><input type="text" id="kidCountry" placeholder="e.g. India" autocomplete="off">
+<p class="hint">No sign-up needed. Your score is sent automatically at the end.</p>
+<button class="bigbtn" id="startBtn">▶ Start the Game</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
+<div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
+<div class="emoji">🐦</div>
+<div class="prompt">Which bird brought news to Prophet Sulaiman (AS)?</div><p class="prompt2">சுலைமான் நபி (அலை) அவர்களுக்குச் செய்தி கொண்டு வந்த பறவை எது?</p>
+<div class="answerbox">✓ Hoopoe<small>ஹுத்ஹுத் பறவை</small></div>
+<p class="hint" style="font-weight:800">The hoopoe brought news to Sulaiman (AS)! / ஹுத்ஹுத் பறவை சுலைமான் நபிக்குச் செய்தி கொண்டு வந்தது!</p>
+<button class="bigbtn" id="exampleNext">Start 5 Questions ▶</button></div>
+<div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
+<div class="emoji" id="qEmoji"></div>
+<div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
+<div id="opts"></div><div class="feedback" id="feedback"></div>
+<button class="bigbtn hidden" id="nextBtn">Next ▶</button></div>
+<div class="card hidden result" id="resultCard"><h2 style="color:#166534">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
+<p id="finalMsg" style="font-weight:800;color:#2f7a4d"></p><div class="details" id="finalDetails"></div>
+<button class="bigbtn green" id="submitBtn" disabled>Sending your score...</button>
+<button class="bigbtn" id="copyBtn">Copy My Score</button>
+<button class="bigbtn plainbtn" id="againBtn">Play Again 🔄</button>
+<p class="hint" id="copyMsg"></p><p class="hint">Your score is sent automatically. No form to fill!</p>
+<p style="font-weight:900;color:#166534;margin-top:18px">To attend daily quizzes and games, join this channel<br><span style="font-weight:800">தினமும் வினாடி வினா மற்றும் விளையாட்டுகளில் பங்கேற்க, இந்த சேனலில் இணையுங்கள்</span></p>
+<a href="https://whatsapp.com/channel/0029Vb7tI0d2P59iRW80yM1q" target="_blank" rel="noopener" style="display:block;padding:20px 16px;border-radius:18px;background:#16a34a;color:#fff;font-weight:900;font-size:22px;min-height:68px;box-shadow:0 6px 18px rgba(22,163,74,.35);text-decoration:none">📲 Join the Channel / சேனலில் இணையுங்கள்</a></div>
+<div class="foot">SISTERS ONLY CLASSES | +91 73587 50607<br><small>Nur-ul-Haqq Online Madrasa</small></div>
+</main><noscript><p style="text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY="nur-ul-haqq-2026";var GAME_NAME="Quran Animals";
+var P={
+whale:{pic:"🐋",en:"Whale",ta:"திமிங்கலம்"},
+ant:{pic:"🐜",en:"Ant",ta:"எறும்பு"},
+elephant:{pic:"🐘",en:"Elephant",ta:"யானை"},
+camel:{pic:"🐪",en:"Camel",ta:"ஒட்டகம்"},
+dog:{pic:"🐕",en:"Dog",ta:"நாய்"},
+hoopoe:{pic:"🐦",en:"Hoopoe",ta:"ஹுத்ஹுத் பறவை"}};
+function opt(k,ok){return{pic:P[k].pic,en:P[k].en,ta:P[k].ta,ok:!!ok}}
+var QUESTIONS=[
+{emoji:"🌊",en:"Which big animal swallowed Prophet Yunus (AS)?",ta:"யூனுஸ் நபி (அலை) அவர்களை விழுங்கிய பெரிய விலங்கு எது?",
+options:[opt("whale",1),opt("elephant"),opt("camel")]},
+{emoji:"👑",en:"Which tiny animal spoke near Prophet Sulaiman (AS) and his army?",ta:"சுலைமான் நபி (அலை) மற்றும் அவரது படையின் அருகில் பேசிய சிறிய விலங்கு எது?",
+options:[opt("ant",1),opt("dog"),opt("hoopoe")]},
+{emoji:"🕋",en:"Abraha came with which big animal to attack the Kaaba?",ta:"கஅபாவைத் தாக்க அப்ரஹா எந்தப் பெரிய விலங்குடன் வந்தான்?",
+options:[opt("elephant",1),opt("whale"),opt("ant")]},
+{emoji:"🏜️",en:"Which animal was a sign for the people of Prophet Salih (AS)?",ta:"ஸாலிஹ் நபி (அலை) அவர்களின் மக்களுக்கு அடையாளமாக இருந்த விலங்கு எது?",
+options:[opt("camel",1),opt("dog"),opt("elephant")]},
+{emoji:"⛰️",en:"Which animal stayed at the entrance with the People of the Cave?",ta:"குகை மக்களுடன் குகை வாசலில் இருந்த விலங்கு எது?",
+options:[opt("dog",1),opt("camel"),opt("whale")]}];
+var questions=[],current=0,score=0,kidName="",kidStd="",kidCountry="",submitted=false;
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s}
+function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(current*20)+"%"}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function makeOpts(box,q,onPick){box.innerHTML="";shuffle(q.options).forEach(function(o){
+var b=document.createElement("button");b.className="opt";
+b.innerHTML='<span class="pic">'+o.pic+"</span>"+o.en+"<small>"+o.ta+"</small>";
+b.onclick=function(){onPick(o,b,box)};box.appendChild(b)})}
+function render(){var q=questions[current];$("qnum").textContent="QUESTION "+(current+1)+" OF 5";
+$("qEmoji").textContent=q.emoji;$("qEn").textContent=q.en;$("qTa").textContent=q.ta;
+$("feedback").textContent="";hide("nextBtn");
+makeOpts($("opts"),q,function(o,b,box){choose(o,b,box)});update()}
+function choose(o,b,box){var btns=box.getElementsByTagName("button"),correct=null;
+questions[current].options.forEach(function(x){if(x.ok)correct=x});
+for(var i=0;i<btns.length;i++){btns[i].disabled=true;
+if(btns[i].textContent.indexOf(correct.en)>=0)btns[i].className="opt correct"}
+if(!o.ok)b.className="opt wrong";
+if(o.ok){score++;$("feedback").textContent="⭐ MashaAllah! Correct! — "+correct.en;$("feedback").style.color="#1e8a4c"}
+else{$("feedback").textContent="Good try! Correct answer: "+correct.en+" 💪";$("feedback").style.color="#c0392b"}
+update();$("prog").style.width=((current+1)*20)+"%";$("nextBtn").textContent=current===questions.length-1?"See My Score ⭐":"Next ▶";show("nextBtn")}
+function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
+$("finalScore").textContent=score+" out of 5";var s="";for(var i=0;i<5;i++)s+=i<score?"⭐":"☆";$("bigStars").textContent=s;
+$("finalMsg").textContent=score===5?"Amazing! You know the Quran Animals!":score>=3?"Well done! Keep practising!":"Good try! Play again and practise!";
+$("finalDetails").innerHTML="<b>Name:</b> "+kidName+"<br><b>Standard:</b> "+kidStd+"<br><b>Country:</b> "+kidCountry+"<br><b>Game:</b> "+GAME_NAME+"<br><b>Score:</b> "+score+" out of 5";
+window.scrollTo(0,0);autoSubmit()}
+function autoSubmit(){if(submitted)return;submitted=true;var btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending your score...";
+var payload={key:SHEET_KEY,date:today(),name:kidName,standard:kidStd,country:kidCountry,game:GAME_NAME,score:score+" out of 5"};
+var qs=Object.keys(payload).map(function(k){return k+"="+encodeURIComponent(payload[k])}).join("&");
+var done=function(){btn.textContent="Submitted ✓ — score sent!"};
+var beacon=function(){try{new Image().src=SHEET_URL+"?"+qs}catch(e){}done()};
+try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(done,beacon);
+setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
+$("startBtn").onclick=function(){kidName=$("kidName").value.trim();kidStd=$("kidStd").value;kidCountry=$("kidCountry").value.trim();
+if(!kidName||!kidStd||!kidCountry){$("entryError").textContent="Please fill in your name, standard and country first.";return}
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
+$("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");
+questions=shuffle(QUESTIONS);current=0;score=0;submitted=false;render();window.scrollTo(0,0)};
+$("nextBtn").onclick=function(){if(current===questions.length-1){finish();return}current++;render();window.scrollTo(0,0)};
+$("copyBtn").onclick=function(){var t="Assalamu alaikum! I am "+kidName+", "+kidStd+", "+kidCountry+". Quran Animals score: "+score+" out of 5.";
+if(navigator.clipboard)navigator.clipboard.writeText(t);$("copyMsg").textContent="Score copied!"};
+$("againBtn").onclick=function(){hide("resultCard");hide("scorebar");hide("progwrap");show("entryCard");submitted=false;score=0;current=0;window.scrollTo(0,0)};
+</script></body></html>
