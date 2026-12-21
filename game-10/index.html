@@ -32,7 +32,7 @@ input,select{width:100%;padding:14px;border:2px solid #c4a6e8;border-radius:12px
 </style></head><body><main>
 <div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA</div></div>
 <h1>Nur-ul-Haqq Kids Game</h1><p class="tag">🕌 5 Daily Prayers</p>
-<p class="tag2">ஐந்து நேரத் தொழுகைகள் — வரிசையாகத் தட்டுங்கள்</p></div>
+<p class="tag2">ஐந்து நேரத் தொழுகைகள்</p></div>
 <div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span id="starNow">☆☆☆☆☆</span></div>
 <div class="progress hidden" id="progwrap"><div id="prog"></div></div>
 <div class="card" id="entryCard"><h2 style="color:#5b21b6;margin:0">👋 First, tell us about you</h2>
@@ -44,9 +44,9 @@ input,select{width:100%;padding:14px;border:2px solid #c4a6e8;border-radius:12px
 <p class="hint">No sign-up needed. Your score is sent automatically at the end.</p>
 <button class="bigbtn" id="startBtn">▶ Start the Game</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
 <div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
-<div class="prompt">Tap the prayers in order, starting from the morning prayer.</div>
-<p class="prompt2">காலைத் தொழுகையிலிருந்து தொடங்கி, வரிசையாகத் தட்டுங்கள்.</p>
-<div class="answerbox">✓ 1st — 🌅 Fajr<small>முதலில் — ஃபஜ்ர்</small></div>
+<div class="prompt">Which is the first prayer of the day?</div>
+<p class="prompt2">நாளின் முதல் தொழுகை எது?</p>
+<div class="answerbox">✓ 🌅 Fajr<small>ஃபஜ்ர்</small></div>
 <p class="hint" style="font-weight:800">Fajr is the first prayer of the day! / ஃபஜ்ர்தான் நாளின் முதல் தொழுகை!</p>
 <button class="bigbtn" id="exampleNext">Start the Game ▶</button></div>
 <div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
@@ -73,7 +73,7 @@ var PRAYERS=[
 {pic:"🌤️",en:"Asr",ta:"அஸ்ர்"},
 {pic:"🌇",en:"Maghrib",ta:"மஃக்ரிப்"},
 {pic:"🌙",en:"Isha",ta:"இஷா"}];
-var ORD_EN=["1st","2nd","3rd","4th","5th"];
+var ORD_EN=["first","second","third","fourth","fifth"];
 var ORD_TA=["முதல்","இரண்டாவது","மூன்றாவது","நான்காவது","ஐந்தாவது"];
 var step=0,score=0,firstTry=true,kidName="",kidStd="",kidCountry="",submitted=false;
 function $(id){return document.getElementById(id)}
@@ -86,23 +86,24 @@ function renderSlots(){var box=$("slots");box.innerHTML="";
 for(var i=0;i<5;i++){var s=document.createElement("div");s.className="slot"+(i<step?" done":"");
 s.textContent=i<step?PRAYERS[i].pic+" "+PRAYERS[i].en:(i+1);box.appendChild(s)}}
 function prompt(){if(step>=5)return;
-$("qnum").textContent="PRAYER "+(step+1)+" OF 5";
-$("qEn").textContent="Tap the "+ORD_EN[step]+" prayer of the day";
-$("qTa").textContent="நாளின் "+ORD_TA[step]+" தொழுகையைத் தட்டுங்கள்";
-renderSlots();update()}
-function start(){step=0;score=0;firstTry=true;submitted=false;
-var box=$("opts");box.innerHTML="";$("feedback").textContent="";
-shuffle(PRAYERS.map(function(p,i){return{p:p,i:i}})).forEach(function(x){
+$("qnum").textContent="QUESTION "+(step+1)+" OF 5";
+$("qEn").textContent="Which is the "+ORD_EN[step]+" prayer of the day?";
+$("qTa").textContent="நாளின் "+ORD_TA[step]+" தொழுகை எது?";
+renderSlots();renderOpts();update()}
+function renderOpts(){var box=$("opts");box.innerHTML="";$("feedback").textContent="";
+var idx=[step,(step+1)%5,(step+2)%5];
+shuffle(idx).forEach(function(i){var pr=PRAYERS[i];
 var b=document.createElement("button");b.className="opt";
-b.innerHTML='<span class="pic">'+x.p.pic+"</span>"+x.p.en+"<small>"+x.p.ta+"</small>";
-b.onclick=function(){choose(x,b)};box.appendChild(b)});
+b.innerHTML='<span class="pic">'+pr.pic+"</span>"+pr.en+"<small>"+pr.ta+"</small>";
+b.onclick=function(){choose({p:pr,i:i},b)};box.appendChild(b)})}
+function start(){step=0;score=0;firstTry=true;submitted=false;
 prompt()}
 function choose(x,b){if(b.disabled)return;
 if(x.i===step){b.disabled=true;b.className="opt correct";
 if(firstTry)score++;
 $("feedback").textContent="⭐ MashaAllah! "+x.p.en+" — "+x.p.ta;$("feedback").style.color="#0d9488";
-step++;firstTry=true;
-if(step===5){update();renderSlots();setTimeout(finish,900)}else prompt()}
+step++;firstTry=true;update();renderSlots();
+if(step===5){setTimeout(finish,900)}else setTimeout(prompt,900)}
 else{firstTry=false;b.className="opt wrong";
 $("feedback").textContent="Good try! Think again 💪 / மீண்டும் யோசியுங்கள் 💪";$("feedback").style.color="#c0392b";
 setTimeout(function(){if(!b.disabled)b.className="opt"},700)}}
