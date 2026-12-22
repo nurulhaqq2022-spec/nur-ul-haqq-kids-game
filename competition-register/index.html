@@ -106,8 +106,10 @@ document.getElementById('register').onclick=function(){
  if(!share){msg.textContent='Please choose video share permission / வீடியோ அனுமதியைத் தேர்ந்தெடுங்கள்';return;}
  msg.textContent='';
  var payload={key:KEY,date:new Date().toISOString().slice(0,10),name:name,whatsapp:wa,ageGroup:ageGroup,surah1:'Surah '+chosen[0],surah2:'Surah '+chosen[1],videoShare:share};
+ var btn=document.getElementById('register');btn.disabled=true;
  var done=function(){document.getElementById('form').classList.add('hidden');document.getElementById('done').classList.remove('hidden');window.scrollTo(0,0);};
- var beacon=function(){try{if(!(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,new URLSearchParams(payload)))){new Image().src=SHEET_URL+'?'+new URLSearchParams(payload).toString();}}catch(e){}done();};
- try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(payload)}).then(done,beacon);}catch(e){beacon();}
+ var beacon=function(){try{if(!(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,new URLSearchParams(payload)))){new Image().src=SHEET_URL+'?'+new URLSearchParams(payload).toString();}}catch(e){}};
+ done();
+ try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(payload)}).catch(beacon);}catch(e){beacon();}
 };
 </script></body></html>
