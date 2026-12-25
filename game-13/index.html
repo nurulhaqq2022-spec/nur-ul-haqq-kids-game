@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e6f7f1"><meta name="color-scheme" content="light">
+<title>Nur-ul-Haqq Kids Game — Who Created Us?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e6f7f1,#fff4e0 55%,#ffe3ec);color:#173b33;padding-bottom:24px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}.head{text-align:center}
+.logo{background:#0d7a6a;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}.logo .name{font-size:22px;font-weight:900;letter-spacing:1px}.logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#b9f0e2}
+h1{font-size:32px;margin:16px 0 4px;color:#0d7a6a}.tag{font-size:27px;font-weight:900;color:#b45309;margin:0}.tag2{font-weight:800;color:#0d7a6a;font-size:21px}
+.card{background:#fff;border:1px solid #8fd0c2;border-radius:22px;box-shadow:0 8px 24px rgba(13,122,106,.12);padding:22px;margin-top:18px}
+.hidden{display:none!important}label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid #8fd0c2;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#0d7a6a;color:#fff;font-weight:900;font-size:20px;cursor:pointer;min-height:56px}
+.bigbtn.green{background:#0d9488}.plainbtn{background:#fff;border:2px solid #8fd0c2;color:#173b33}
+.scorebar{display:flex;justify-content:space-between;background:#fff;border:2px solid #8fd0c2;border-radius:14px;padding:10px 14px;font-weight:900;margin-top:18px}
+.progress{height:12px;background:#ffe3ec;border-radius:99px;margin-top:12px;overflow:hidden}.progress div{height:12px;background:#f59e0b;width:0}
+.qnum{text-align:center;font-weight:900;color:#b45309;letter-spacing:1px}
+.prompt{text-align:center;font-size:27px;font-weight:900;color:#0d7a6a;margin:8px 0}.prompt2{text-align:center;font-size:21px;font-weight:800;color:#14665a;margin:6px 0 14px}
+.opt{display:block;width:100%;margin:12px 0;padding:14px;border:3px solid #8fd0c2;border-radius:18px;background:#f2fbf8;font:inherit;font-size:24px;font-weight:900;color:#173b33;cursor:pointer;min-height:82px}
+.opt .pic{display:block;font-size:44px;line-height:1.15}
+.opt small{display:block;font-size:20px;font-weight:800;color:#0d7a6a;margin-top:2px}
+.opt.correct{border-color:#0d9488;background:#ccfbf1;opacity:.8}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.opt:disabled{cursor:default}
+.answerbox{text-align:center;border:3px solid #0d9488;background:#ccfbf1;border-radius:18px;padding:22px 14px;margin:14px 0;font-size:32px;font-weight:900;color:#0d9488}.answerbox small{display:block;font-size:24px;margin-top:6px}
+.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
+.bignum{font-size:52px;font-weight:900;color:#0d7a6a}.bigstars{font-size:40px;letter-spacing:4px}
+.details{background:#fff4e0;border:2px solid #8fd0c2;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
+.hint{font-size:14px;color:#14665a;text-align:center}.foot{text-align:center;font-weight:900;color:#0d7a6a;margin-top:22px}
+.joinbtn{display:block;padding:20px 16px;border-radius:18px;background:#0d9488;color:#fff;font-weight:900;font-size:22px;min-height:68px;box-shadow:0 6px 18px rgba(13,148,136,.35);text-decoration:none}
+</style></head><body><main>
+<div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA • KIDS</div></div>
+<h1>Nur-ul-Haqq Kids Game</h1><p class="tag">🌙 Who Created Us?</p>
+<p class="tag2">நம்மைப் படைத்தவர் யார்?</p></div>
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 15</span><span id="starNow">☆☆☆☆☆</span></div>
+<div class="progress hidden" id="progwrap"><div id="prog"></div></div>
+
+<div class="card" id="entryCard"><h2 style="color:#0d7a6a;margin:0">👋 First, tell us about you</h2>
+<p style="color:#14665a;font-weight:700">முதலில் உன் பெயரை எழுது</p>
+<label>Kid Name / பெயர்</label><input type="text" id="kidName" placeholder="e.g. Yusra" autocomplete="off">
+<label>Standard / வகுப்பு</label><select id="kidStd"><option value="">Choose your standard</option>
+<option>KG</option><option>Std 1</option><option>Std 2</option><option>Std 3</option><option>Std 4</option><option>Std 5</option><option>Std 6</option><option>Std 7</option><option>Std 8</option><option>Std 9</option><option>Std 10</option></select>
+<label>Country / நாடு</label><input type="text" id="kidCountry" placeholder="e.g. India" autocomplete="off">
+<p class="hint">No sign-up needed. Your score is sent automatically at the end.</p>
+<button class="bigbtn" id="startBtn">▶ Start the Game</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
+
+<div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
+<div class="prompt">Who created us?</div>
+<p class="prompt2">நம்மைப் படைத்தவர் யார்?</p>
+<div class="answerbox">✓ Allah<small>அல்லாஹ்</small></div>
+<p class="hint" style="font-weight:800">Tap the correct answer like this! / இப்படிச் சரியான பதிலைத் தட்டுங்கள்!</p>
+<button class="bigbtn" id="exampleNext">Start the Game ▶</button></div>
+
+<div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
+<div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
+<div id="opts"></div><div class="feedback" id="feedback"></div></div>
+
+<div class="card hidden result" id="resultCard"><h2 style="color:#0d7a6a">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
+<p id="finalMsg" style="font-weight:800;color:#14665a"></p><div class="details" id="finalDetails"></div>
+<button class="bigbtn green" id="submitBtn" disabled>Sending your score...</button>
+<button class="bigbtn plainbtn" id="againBtn">Play Again 🔄</button>
+<p class="hint">Your score is sent automatically. No form to fill!</p>
+<p style="font-weight:900;color:#0d7a6a;margin-top:18px">To attend daily kids quizzes and games, join the Nur-ul-Haqq Kids WhatsApp Channel<br><span style="font-weight:800">தினமும் குழந்தைகள் வினாடி வினா மற்றும் விளையாட்டுகளில் பங்கேற்க, Nur-ul-Haqq Kids WhatsApp Channel-இல் இணையுங்கள்</span></p>
+<a class="joinbtn" href="https://whatsapp.com/channel/0029VbEmPs14Y9loVXZiUx1L" target="_blank" rel="noopener">📲 Join Kids Channel / குழந்தைகள் சேனலில் இணையுங்கள்</a></div>
+
+<div class="foot">Nur-ul-Haqq Kids<br><small>Nur-ul-Haqq Online Madrasa</small></div>
+</main><noscript><p style="text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY="nur-ul-haqq-2026";var GAME_NAME="Who Created Us";
+var QUESTIONS=[
+{qEn:"Jinn are made of — ?",qTa:"ஜின்கள் எதனால் படைக்கப்பட்டார்கள்?",options:[
+{pic:"🔥",en:"Fire",ta:"நெருப்பு",correct:true},
+{pic:"🏺",en:"Clay",ta:"களிமண்"},
+{pic:"💡",en:"Light",ta:"ஒளி"}]},
+{qEn:"Humans are made of — ?",qTa:"மனிதர்கள் எதனால் படைக்கப்பட்டார்கள்?",options:[
+{pic:"🔥",en:"Fire",ta:"நெருப்பு"},
+{pic:"🏺",en:"Clay",ta:"களிமண்",correct:true},
+{pic:"💧",en:"Water",ta:"தண்ணீர்"}]},
+{qEn:"Angels are made of — ?",qTa:"மலக்குகள் எதனால் படைக்கப்பட்டார்கள்?",options:[
+{pic:"🏺",en:"Clay",ta:"களிமண்"},
+{pic:"💡",en:"Light",ta:"ஒளி",correct:true},
+{pic:"🔥",en:"Fire",ta:"நெருப்பு"}]},
+{qEn:"All living creatures are made of — ?",qTa:"எல்லா உயிரினங்களும் எதனால் படைக்கப்பட்டவை?",options:[
+{pic:"💧",en:"Water",ta:"தண்ணீர்",correct:true},
+{pic:"🔥",en:"Fire",ta:"நெருப்பு"},
+{pic:"🏺",en:"Clay",ta:"களிமண்"}]},
+{qEn:"Who created us?",qTa:"நம்மைப் படைத்தவர் யார்?",options:[
+{pic:"🧑",en:"Human",ta:"மனிதன்"},
+{pic:"☝️",en:"Allah",ta:"அல்லாஹ்",correct:true},
+{pic:"🌙",en:"Jinn",ta:"ஜின்"}]},
+{qEn:"Iblees is a — ?",qTa:"இப்லீஸ் ஒரு — ?",options:[
+{pic:"🌙",en:"Jinn",ta:"ஜின்",correct:true},
+{pic:"🧑",en:"Human",ta:"மனிதன்"},
+{pic:"✨",en:"Angel",ta:"மலக்கு"}]},
+{qEn:"Adam (AS) is a — ?",qTa:"ஆதம் (அலை) ஒரு — ?",options:[
+{pic:"✨",en:"Angel",ta:"மலக்கு"},
+{pic:"🧑",en:"Human",ta:"மனிதன்",correct:true},
+{pic:"🐦",en:"Bird",ta:"பறவை"}]},
+{qEn:"Jibreel (AS) is an — ?",qTa:"ஜிப்ரீல் (அலை) ஒரு — ?",options:[
+{pic:"🧑",en:"Human",ta:"மனிதன்"},
+{pic:"🌙",en:"Jinn",ta:"ஜின்"},
+{pic:"✨",en:"Angel",ta:"மலக்கு",correct:true}]},
+{qEn:"The hoopoe is a — ?",qTa:"ஹுத்ஹுத் (ஹூப்போ) ஒரு — ?",options:[
+{pic:"🐦",en:"Bird",ta:"பறவை",correct:true},
+{pic:"🧑",en:"Human",ta:"மனிதன்"},
+{pic:"✨",en:"Angel",ta:"மலக்கு"}]},
+{qEn:"Prophet Muhammad (ﷺ) is a — ?",qTa:"ரசூலுல்லாஹ் (ஸல்) ஒரு — ?",options:[
+{pic:"✨",en:"Angel",ta:"மலக்கு"},
+{pic:"🌙",en:"Jinn",ta:"ஜின்"},
+{pic:"🧑",en:"Human",ta:"மனிதன்",correct:true}]},
+{qEn:"What is the food of the jinn?",qTa:"ஜின்களின் உணவு எது?",options:[
+{pic:"🦴",en:"Bones",ta:"எலும்புகள்",correct:true},
+{pic:"🥦🍗",en:"Plants and meat",ta:"தாவரங்களும் இறைச்சியும்"},
+{pic:"🚫",en:"They don't eat",ta:"அவர்கள் சாப்பிட மாட்டார்கள்"}]},
+{qEn:"What is the food of the angels?",qTa:"மலக்குகளின் உணவு எது?",options:[
+{pic:"🦴",en:"Bones",ta:"எலும்புகள்"},
+{pic:"🚫",en:"They don't eat",ta:"அவர்கள் சாப்பிட மாட்டார்கள்",correct:true},
+{pic:"💩",en:"Dung",ta:"சாணம்"}]},
+{qEn:"What is the food of the jinn's animals?",qTa:"ஜின்களின் விலங்குகளின் உணவு எது?",options:[
+{pic:"🥦🍗",en:"Plants and meat",ta:"தாவரங்களும் இறைச்சியும்"},
+{pic:"💩",en:"Dung",ta:"சாணம்",correct:true},
+{pic:"🦴",en:"Bones",ta:"எலும்புகள்"}]},
+{qEn:"What is the food of humans?",qTa:"மனிதர்களின் உணவு எது?",options:[
+{pic:"🚫",en:"They don't eat",ta:"அவர்கள் சாப்பிட மாட்டார்கள்"},
+{pic:"🥦🍗",en:"Plants and meat",ta:"தாவரங்களும் இறைச்சியும்",correct:true},
+{pic:"🦴",en:"Bones",ta:"எலும்புகள்"}]},
+{qEn:"What is the food of animals?",qTa:"விலங்குகளின் உணவு எது?",options:[
+{pic:"💩",en:"Dung",ta:"சாணம்"},
+{pic:"🚫",en:"They don't eat",ta:"அவர்கள் சாப்பிட மாட்டார்கள்"},
+{pic:"🥦🍗",en:"Plants and meat",ta:"தாவரங்களும் இறைச்சியும்",correct:true}]}
+];
+var step=0,score=0,firstTry=true,kidName="",kidStd="",kidCountry="",submitted=false;
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stars(n){var f=Math.round(n/15*5),s="";for(var i=0;i<5;i++)s+=i<f?"★":"☆";return s}
+function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(step*100/15)+"%"}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function prompt(){if(step>=15)return;var q=QUESTIONS[step];
+$("qnum").textContent="QUESTION "+(step+1)+" OF 15";
+$("qEn").textContent=q.qEn;$("qTa").textContent=q.qTa;
+renderOpts(q);update()}
+function renderOpts(q){var box=$("opts");box.innerHTML="";$("feedback").textContent="";
+shuffle(q.options).forEach(function(o){
+var b=document.createElement("button");b.className="opt";
+b.innerHTML='<span class="pic">'+o.pic+"</span>"+o.en+"<small>"+o.ta+"</small>";
+b.onclick=function(){choose(o,b)};box.appendChild(b)})}
+function start(){step=0;score=0;firstTry=true;submitted=false;prompt()}
+function choose(o,b){if(b.disabled)return;
+if(o.correct){b.disabled=true;b.className="opt correct";
+if(firstTry)score++;
+$("feedback").textContent="⭐ MashaAllah! "+o.en+" — "+o.ta;$("feedback").style.color="#0d9488";
+step++;firstTry=true;update();
+if(step===15){setTimeout(finish,900)}else setTimeout(prompt,900)}
+else{firstTry=false;b.className="opt wrong";
+$("feedback").textContent="Good try! Think again 💪 / மீண்டும் யோசியுங்கள் 💪";$("feedback").style.color="#c0392b";
+setTimeout(function(){if(!b.disabled)b.className="opt"},700)}}
+function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
+$("finalScore").textContent=score+" out of 15";var s="";for(var i=0;i<5;i++)s+=i<Math.round(score/15*5)?"⭐":"☆";$("bigStars").textContent=s;
+$("finalMsg").textContent=score===15?"Amazing! You know all the answers!":score>=10?"Well done! Keep practising!":"Good try! Play again and practise!";
+$("finalDetails").innerHTML="<b>Name:</b> "+kidName+"<br><b>Standard:</b> "+kidStd+"<br><b>Country:</b> "+kidCountry+"<br><b>Game:</b> "+GAME_NAME+"<br><b>Score:</b> "+score+" out of 15";
+window.scrollTo(0,0);autoSubmit()}
+function autoSubmit(){if(submitted)return;submitted=true;var btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending your score...";
+var payload={key:SHEET_KEY,date:today(),name:kidName,standard:kidStd,country:kidCountry,game:GAME_NAME,score:score+" out of 15"};
+var qs=Object.keys(payload).map(function(k){return k+"="+encodeURIComponent(payload[k])}).join("&");
+var done=function(){btn.textContent="Submitted ✓ — score sent!"};
+var beacon=function(){try{new Image().src=SHEET_URL+"?"+qs}catch(e){}done()};
+try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(done,beacon);
+setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
+$("startBtn").onclick=function(){kidName=$("kidName").value.trim();kidStd=$("kidStd").value;kidCountry=$("kidCountry").value.trim();
+if(!kidName||!kidStd||!kidCountry){$("entryError").textContent="Please fill in your name, standard and country first.";return}
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
+$("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");start();window.scrollTo(0,0)};
+$("againBtn").onclick=function(){hide("resultCard");hide("scorebar");hide("progwrap");show("entryCard");submitted=false;score=0;step=0;window.scrollTo(0,0)};
+</script></body></html>
