@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3eef7"><meta name="color-scheme" content="light">
+<title>Nur-ul-Haqq Adults Quiz — Which Surah?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#f3eef7,#fdf6ec 55%,#e7def5);color:#2d2340;padding-bottom:24px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}.head{text-align:center}
+.logo{background:#5b3a8e;color:#fff;border-radius:18px;padding:12px 16px;display:inline-block}.logo .name{font-size:22px;font-weight:900;letter-spacing:1px}.logo .sub{font-size:12px;font-weight:700;letter-spacing:2px;color:#b9f0e2}
+h1{font-size:32px;margin:16px 0 4px;color:#5b3a8e}.tag{font-size:27px;font-weight:900;color:#b45309;margin:0}.tag2{font-weight:800;color:#5b3a8e;font-size:21px}
+.card{background:#fff;border:1px solid #c9b8e6;border-radius:22px;box-shadow:0 8px 24px rgba(13,122,106,.12);padding:22px;margin-top:18px}
+.hidden{display:none!important}label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:2px solid #c9b8e6;border-radius:12px;font:inherit;font-size:17px;background:#fff}
+.bigbtn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:16px;background:#5b3a8e;color:#fff;font-weight:900;font-size:20px;cursor:pointer;min-height:56px}
+.bigbtn.green{background:#12836f}.plainbtn{background:#fff;border:2px solid #c9b8e6;color:#2d2340}
+.scorebar{display:flex;justify-content:space-between;background:#fff;border:2px solid #c9b8e6;border-radius:14px;padding:10px 14px;font-weight:900;margin-top:18px}
+.progress{height:12px;background:#e7def5;border-radius:99px;margin-top:12px;overflow:hidden}.progress div{height:12px;background:#f59e0b;width:0}
+.qnum{text-align:center;font-weight:900;color:#b45309;letter-spacing:1px}
+.prompt{text-align:center;font-size:24px;font-weight:900;color:#5b3a8e;margin:8px 0}.prompt2{text-align:center;font-size:21px;font-weight:800;color:#5a4a72;margin:6px 0 14px}
+.opt{display:block;width:100%;margin:12px 0;padding:14px;border:3px solid #c9b8e6;border-radius:18px;background:#faf7ff;font:inherit;font-size:24px;font-weight:900;color:#2d2340;cursor:pointer;min-height:82px}
+.opt .pic{display:block;font-size:44px;line-height:1.15}
+.opt small{display:block;font-size:20px;font-weight:800;color:#5b3a8e;margin-top:2px}
+.opt.correct{border-color:#12836f;background:#ccfbf1;opacity:.8}.opt.wrong{border-color:#c0392b;background:#fdecea}
+.opt:disabled{cursor:default;color:#2d2340;-webkit-text-fill-color:#2d2340;opacity:1}
+.answerbox{text-align:center;border:3px solid #12836f;background:#ccfbf1;border-radius:18px;padding:22px 14px;margin:14px 0;font-size:32px;font-weight:900;color:#12836f}.answerbox small{display:block;font-size:24px;margin-top:6px}
+.feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
+.bignum{font-size:52px;font-weight:900;color:#5b3a8e}.bigstars{font-size:40px;letter-spacing:4px}
+.details{background:#fdf6ec;border:2px solid #c9b8e6;border-radius:14px;padding:14px;text-align:left;line-height:1.7}
+.hint{font-size:14px;color:#5a4a72;text-align:center}.foot{text-align:center;font-weight:900;color:#5b3a8e;margin-top:22px}
+.joinbtn{display:block;padding:20px 16px;border-radius:18px;background:#12836f;color:#fff;font-weight:900;font-size:22px;min-height:68px;box-shadow:0 6px 18px rgba(13,148,136,.35);text-decoration:none}
+</style></head><body><main>
+<div class="head"><div class="logo"><div class="name">NUR-UL-HAQQ</div><div class="sub">ONLINE MADRASA • SISTERS ONLY</div></div>
+<h1>Nur-ul-Haqq Adults Quiz</h1><p class="tag">📖 Which Surah?</p>
+<p class="tag2">எந்த ஸூரா?</p></div>
+<div class="scorebar hidden" id="scorebar"><span>⭐ Score: <span id="scoreNow">0</span> / 5</span><span id="starNow">☆☆☆☆☆</span></div>
+<div class="progress hidden" id="progwrap"><div id="prog"></div></div>
+
+<div class="card" id="entryCard"><h2 style="color:#5b3a8e;margin:0">👋 Assalamu Alaikum, sister</h2>
+<p style="color:#5a4a72;font-weight:700">முதலில் உங்கள் பெயரை எழுதுங்கள்</p>
+<label>Name / பெயர்</label><input type="text" id="kidName" placeholder="e.g. Fatima" autocomplete="off">
+<label>Country / நாடு</label><input type="text" id="kidCountry" placeholder="e.g. India" autocomplete="off">
+<p class="hint">No sign-up needed. Your score is sent automatically at the end.</p>
+<button class="bigbtn" id="startBtn">▶ Start the Quiz</button><p class="hint" id="entryError" style="color:#c0392b;font-weight:800"></p></div>
+
+<div class="card hidden" id="exampleCard"><div class="qnum">EXAMPLE — NOT COUNTED IN SCORE</div>
+<div class="prompt">How many Surahs are there in the Quran?</div>
+<p class="prompt2">குர்ஆனில் எத்தனை ஸூராக்கள் உள்ளன?</p>
+<div class="answerbox">✓ 114<small>114 ஸூராக்கள்</small></div>
+<p class="hint" style="font-weight:800">Tap the correct answer like this! / இப்படிச் சரியான பதிலைத் தட்டுங்கள்!</p>
+<button class="bigbtn" id="exampleNext">Start the Quiz ▶</button></div>
+
+<div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
+<div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
+<div id="opts"></div><div class="feedback" id="feedback"></div><button class="bigbtn hidden" id="nextBtn">Next ▶ / அடுத்தது</button></div>
+
+<div class="card hidden result" id="resultCard"><h2 style="color:#5b3a8e">🎉 MashaAllah! You finished!</h2>
+<div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
+<p id="finalMsg" style="font-weight:800;color:#5a4a72"></p><div class="details" id="finalDetails"></div>
+<button class="bigbtn green" id="submitBtn" disabled>Sending your score...</button>
+<button class="bigbtn plainbtn" id="againBtn">Play Again 🔄</button>
+<p class="hint">Your score is sent automatically. No form to fill!</p>
+<p style="font-weight:900;color:#5b3a8e;margin-top:18px">To attend daily quizzes and classes for sisters, join the Nur-ul-Haqq WhatsApp Channel<br><span style="font-weight:800">தினமும் சகோதரிகளுக்கான வினாடி வினா மற்றும் வகுப்புகளில் பங்கேற்க, Nur-ul-Haqq WhatsApp Channel-இல் இணையுங்கள்</span></p>
+<a class="joinbtn" href="https://whatsapp.com/channel/0029Vb7tI0d2P59iRW80yM1q" target="_blank" rel="noopener">📲 Join WhatsApp Channel / WhatsApp சேனலில் இணையுங்கள்</a></div>
+
+<div class="foot">SISTERS ONLY CLASSES<br><small>Nur-ul-Haqq Online Madrasa</small></div>
+</main><noscript><p style="text-align:center">Please turn on JavaScript to play.</p></noscript>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwGvXqRLsrprNuTbDl829H7Slp__XANrSJbVPsqtPKpcx4_tTUN5cmRtPsQqq8iCmYTIg/exec";
+var SHEET_KEY="nur-ul-haqq-2026";var GAME_NAME="Adults: Which Surah";
+var QUESTIONS=[
+{qEn:"Which Surah is named after a spider and gives its web as an example?",qTa:"சிலந்தியின் பெயரால் அழைக்கப்பட்டு, அதன் வலையை உதாரணமாகக் கூறும் ஸூரா எது?",options:[
+{pic:"🐜",en:"An-Naml",ta:"அந்-நம்ல்"},
+{pic:"🕸️",en:"Al-Ankabut",ta:"அல்-அன்கபூத்",correct:true},
+{pic:"🐝",en:"An-Nahl",ta:"அந்-நஹ்ல்"}]},
+{qEn:"Which Surah begins with \"Tabarakalladhi...\" and is read before sleeping for protection?",qTa:"\"தபாரகல்லதீ...\" என்று தொடங்கி, பாதுகாப்பிற்காகத் தூங்குவதற்கு முன் ஓதப்படும் ஸூரா எது?",options:[
+{pic:"🌙",en:"Al-Mulk",ta:"அல்-முல்க்",correct:true},
+{pic:"🖊️",en:"Al-Qalam",ta:"அல்-கலம்"},
+{pic:"⚖️",en:"Al-Haqqah",ta:"அல்-ஹாக்கா"}]},
+{qEn:"Which Surah has no Bismillah at its start?",qTa:"தொடக்கத்தில் பிஸ்மில்லாஹ் இல்லாத ஸூரா எது?",options:[
+{pic:"🌿",en:"Al-Anfal",ta:"அல்-அன்ஃபால்"},
+{pic:"🐟",en:"Yunus",ta:"யூனுஸ்"},
+{pic:"🤲",en:"At-Tawbah",ta:"அத்-தவ்பா",correct:true}]},
+{qEn:"Which Surah is named after a metal and mentions Dawud (as)?",qTa:"ஒரு உலோகத்தின் பெயரால் அழைக்கப்பட்டு, தாவூத் (அலை) அவர்களைக் குறிப்பிடும் ஸூரா எது?",options:[
+{pic:"🕌",en:"Al-Kahf",ta:"அல்-கஹ்ஃப்"},
+{pic:"⛓️",en:"Al-Hadid",ta:"அல்-ஹதீத்",correct:true},
+{pic:"🏜️",en:"Saba",ta:"ஸபா"}]},
+{qEn:"Which Surah's last two verses were given from the treasures under the Throne?",qTa:"கடைசி இரண்டு வசனங்கள் அர்ஷின் கீழ் உள்ள பொக்கிஷங்களிலிருந்து கொடுக்கப்பட்ட ஸூரா எது?",options:[
+{pic:"👩",en:"An-Nisa",ta:"அந்-நிஸா"},
+{pic:"📖",en:"Al-Baqarah",ta:"அல்-பகரா",correct:true},
+{pic:"🏠",en:"Aal-e-Imran",ta:"ஆல இம்ரான்"}]}
+];
+var step=0,score=0,firstTry=true,kidName="",kidStd="Adults",kidCountry="",submitted=false;
+function $(id){return document.getElementById(id)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function stars(n){var f=Math.round(n/5*5),s="";for(var i=0;i<5;i++)s+=i<f?"★":"☆";return s}
+function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(step*100/5)+"%"}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
+function prompt(){if(step>=5)return;hide("nextBtn");var q=QUESTIONS[step];
+$("qnum").textContent="QUESTION "+(step+1)+" OF 5";
+$("qEn").textContent=q.qEn;$("qTa").textContent=q.qTa;
+renderOpts(q);update()}
+function renderOpts(q){var box=$("opts");box.innerHTML="";$("feedback").textContent="";
+shuffle(q.options).forEach(function(o){
+var b=document.createElement("button");b.className="opt";if(o.correct)b.dataset.correct="1";
+b.innerHTML='<span class="pic">'+o.pic+"</span>"+o.en+"<small>"+o.ta+"</small>";
+b.onclick=function(){choose(o,b)};box.appendChild(b)})}
+function start(){step=0;score=0;firstTry=true;submitted=false;prompt()}
+function choose(o,b){if(b.disabled)return;
+var btns=$("opts").querySelectorAll(".opt");
+btns.forEach(function(x){x.disabled=true;if(x.dataset.correct)x.className="opt correct"});
+if(o.correct){score++;
+$("feedback").textContent="⭐ MashaAllah! Correct! "+o.en+" — "+o.ta;$("feedback").style.color="#12836f"}
+else{b.className="opt wrong";
+$("feedback").textContent="Good try! The correct answer is highlighted 💪 / சரியான பதில் காட்டப்பட்டுள்ளது 💪";$("feedback").style.color="#c0392b"}
+update();show("nextBtn");$("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("nextBtn").onclick=function(){hide("nextBtn");step++;firstTry=true;
+if(step>=5){finish()}else prompt()};
+function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
+$("finalScore").textContent=score+" out of 5";var s="";for(var i=0;i<5;i++)s+=i<Math.round(score/5*5)?"⭐":"☆";$("bigStars").textContent=s;
+$("finalMsg").textContent=score===5?"Amazing! You know all the answers!":score>=3?"Well done! Keep practising!":"Good try! Play again and practise!";
+$("finalDetails").innerHTML="<b>Name:</b> "+kidName+""+"<br><b>Country:</b> "+kidCountry+"<br><b>Game:</b> "+GAME_NAME+"<br><b>Score:</b> "+score+" out of 5";
+window.scrollTo(0,0);autoSubmit()}
+function autoSubmit(){if(submitted)return;submitted=true;var btn=$("submitBtn");btn.disabled=true;btn.textContent="Sending your score...";
+var payload={key:SHEET_KEY,date:today(),name:kidName,standard:kidStd,country:kidCountry,game:GAME_NAME,score:score+" out of 5"};
+var qs=Object.keys(payload).map(function(k){return k+"="+encodeURIComponent(payload[k])}).join("&");
+var done=function(){btn.textContent="Submitted ✓ — score sent!"};
+var beacon=function(){try{new Image().src=SHEET_URL+"?"+qs}catch(e){}done()};
+try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(done,beacon);
+setTimeout(function(){if(btn.textContent==="Sending your score...")beacon()},8000)}catch(e){beacon()}}
+$("startBtn").onclick=function(){kidName=$("kidName").value.trim();kidCountry=$("kidCountry").value.trim();
+if(!kidName||!kidCountry){$("entryError").textContent="Please fill in your name and country first. / பெயர் மற்றும் நாட்டை எழுதுங்கள்.";return}
+hide("entryCard");show("exampleCard");window.scrollTo(0,0)};
+$("exampleNext").onclick=function(){hide("exampleCard");show("scorebar");show("progwrap");show("quizCard");start();window.scrollTo(0,0)};
+$("againBtn").onclick=function(){hide("resultCard");hide("scorebar");hide("progwrap");show("entryCard");submitted=false;score=0;step=0;window.scrollTo(0,0)};
+</script></body></html>
