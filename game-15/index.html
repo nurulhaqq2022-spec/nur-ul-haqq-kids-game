@@ -20,7 +20,7 @@ input,select{width:100%;padding:14px;border:2px solid #8fd0c2;border-radius:12px
 .opt .pic{display:block;font-size:44px;line-height:1.15}
 .opt small{display:block;font-size:20px;font-weight:800;color:#0d7a6a;margin-top:2px}
 .opt.correct{border-color:#0d9488;background:#ccfbf1;opacity:.8}.opt.wrong{border-color:#c0392b;background:#fdecea}
-.opt:disabled{cursor:default}
+.opt:disabled{cursor:default;color:#173b33;-webkit-text-fill-color:#173b33;opacity:1}
 .answerbox{text-align:center;border:3px solid #0d9488;background:#ccfbf1;border-radius:18px;padding:22px 14px;margin:14px 0;font-size:32px;font-weight:900;color:#0d9488}.answerbox small{display:block;font-size:24px;margin-top:6px}
 .feedback{text-align:center;font-weight:900;font-size:21px;min-height:30px}.result{text-align:center}
 .bignum{font-size:52px;font-weight:900;color:#0d7a6a}.bigstars{font-size:40px;letter-spacing:4px}
@@ -52,7 +52,7 @@ input,select{width:100%;padding:14px;border:2px solid #8fd0c2;border-radius:12px
 
 <div class="card hidden" id="quizCard"><div class="qnum" id="qnum"></div>
 <div class="prompt" id="qEn"></div><p class="prompt2" id="qTa"></p>
-<div id="opts"></div><div class="feedback" id="feedback"></div></div>
+<div id="opts"></div><div class="feedback" id="feedback"></div><button class="bigbtn hidden" id="nextBtn">Next ▶ / அடுத்தது</button></div>
 
 <div class="card hidden result" id="resultCard"><h2 style="color:#0d7a6a">🎉 MashaAllah! You finished!</h2>
 <div class="bigstars" id="bigStars"></div><div class="bignum" id="finalScore"></div>
@@ -97,25 +97,26 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function stars(n){var f=Math.round(n/5*5),s="";for(var i=0;i<5;i++)s+=i<f?"★":"☆";return s}
 function update(){$("scoreNow").textContent=score;$("starNow").textContent=stars(score);$("prog").style.width=(step*100/5)+"%"}
 function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day}
-function prompt(){if(step>=5)return;var q=QUESTIONS[step];
+function prompt(){if(step>=5)return;hide("nextBtn");var q=QUESTIONS[step];
 $("qnum").textContent="QUESTION "+(step+1)+" OF 5";
 $("qEn").textContent=q.qEn;$("qTa").textContent=q.qTa;
 renderOpts(q);update()}
 function renderOpts(q){var box=$("opts");box.innerHTML="";$("feedback").textContent="";
 shuffle(q.options).forEach(function(o){
-var b=document.createElement("button");b.className="opt";
+var b=document.createElement("button");b.className="opt";if(o.correct)b.dataset.correct="1";
 b.innerHTML='<span class="pic">'+o.pic+"</span>"+o.en+"<small>"+o.ta+"</small>";
 b.onclick=function(){choose(o,b)};box.appendChild(b)})}
 function start(){step=0;score=0;firstTry=true;submitted=false;prompt()}
 function choose(o,b){if(b.disabled)return;
-if(o.correct){b.disabled=true;b.className="opt correct";
-if(firstTry)score++;
-$("feedback").textContent="⭐ MashaAllah! "+o.en+" — "+o.ta;$("feedback").style.color="#0d9488";
-step++;firstTry=true;update();
-if(step===5){setTimeout(finish,900)}else setTimeout(prompt,900)}
-else{firstTry=false;b.className="opt wrong";
-$("feedback").textContent="Good try! Think again 💪 / மீண்டும் யோசியுங்கள் 💪";$("feedback").style.color="#c0392b";
-setTimeout(function(){if(!b.disabled)b.className="opt"},700)}}
+var btns=$("opts").querySelectorAll(".opt");
+btns.forEach(function(x){x.disabled=true;if(x.dataset.correct)x.className="opt correct"});
+if(o.correct){score++;
+$("feedback").textContent="⭐ MashaAllah! Correct! "+o.en+" — "+o.ta;$("feedback").style.color="#0d9488"}
+else{b.className="opt wrong";
+$("feedback").textContent="Good try! The correct answer is highlighted 💪 / சரியான பதில் காட்டப்பட்டுள்ளது 💪";$("feedback").style.color="#c0392b"}
+update();show("nextBtn");$("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("nextBtn").onclick=function(){hide("nextBtn");step++;firstTry=true;
+if(step>=5){finish()}else prompt()};
 function finish(){hide("quizCard");show("resultCard");$("prog").style.width="100%";
 $("finalScore").textContent=score+" out of 5";var s="";for(var i=0;i<5;i++)s+=i<Math.round(score/5*5)?"⭐":"☆";$("bigStars").textContent=s;
 $("finalMsg").textContent=score===5?"Amazing! You know all the answers!":score>=3?"Well done! Keep practising!":"Good try! Play again and practise!";
