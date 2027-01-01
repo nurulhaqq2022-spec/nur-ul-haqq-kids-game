@@ -32,6 +32,12 @@ button.small{margin-top:20px;padding:12px 26px;border-radius:99px;border:2px sol
 .obar{height:14px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:9px}
 #overallFill{height:100%;width:0;background:linear-gradient(90deg,#25d366,#ffd782);transition:width .3s}
 .weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.tapbtn{grid-column:1/-1;margin-top:10px;width:100%;padding:16px 12px;border:none;border-radius:16px;background:linear-gradient(180deg,#ffd782,#ffb84d);color:#0d4d4a;font-size:19px;font-weight:900;line-height:1.35;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.tapbtn small{display:block;font-size:16px;font-weight:800}
+.tapbtn:active{transform:scale(.98)}
+.tapbtn.done{background:linear-gradient(180deg,#25d366,#1da851);color:#fff}
+.steps{background:rgba(0,0,0,.20);border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.65;margin:10px 2px 12px}
+.steps b{color:#ffe9b8}
 .lockwrap{display:inline-flex;align-items:center;gap:3px;justify-self:center}
 .lock{font-size:15px}
 .prow input[type=checkbox]:disabled{cursor:not-allowed;opacity:.95}
@@ -80,7 +86,7 @@ a.join{display:block;margin-top:22px;background:#25d366;color:#06351f;text-decor
 <section class="tracker" id="dhikr-tracker" aria-label="Salah and dua tracker">
 <h2>Salah &amp; Dua Tracker<br>தொழுகை &amp; துஆ கண்காணிப்பு</h2>
 <div class="tdate" id="tdate"></div>
-<p class="tnote">Tick <b>Prayed</b> yourself. The <b>Adhkar</b> box is <b>locked 🔒</b> — it cannot be ticked by hand. Select a prayer, then complete 33 + 33 + 33 + the closing dua on the counter below, and that prayer's Adhkar box unlocks and ticks automatically.<br><b>தொழுதேன்</b> பெட்டியை நீங்களே குறியுங்கள். <b>அத்கார்</b> பெட்டி <b>பூட்டப்பட்டுள்ளது 🔒</b> — கையால் குறிக்க முடியாது. ஒரு தொழுகையைத் தேர்ந்தெடுத்து, கீழே உள்ள எண்ணியில் 33 + 33 + 33 + இறுதி துஆவை முடியுங்கள் — அந்தத் தொழுகையின் அத்கார் பெட்டி திறந்து தானாகவே குறிக்கப்படும்.</p>
+<div class="steps"><b>How to use — 3 easy steps:</b><br>1️⃣ Tick <b>Prayed</b> after you pray.<br>2️⃣ Press the big yellow <b>“Tap Dhikr Counter”</b> button under that prayer.<br>3️⃣ Tap the big circle: Subhanallah 33, Alhamdulillah 33, Allahu Akbar 33, then the closing dua once. The <b>Adhkar ✓</b> tick will come automatically — you do not tick it by hand.<br><b>எப்படி பயன்படுத்துவது — 3 எளிய படிகள்:</b><br>1️⃣ தொழுத பிறகு <b>தொழுதேன்</b> பெட்டியைக் குறியுங்கள்.<br>2️⃣ அந்தத் தொழுகையின் கீழ் உள்ள பெரிய மஞ்சள் <b>“திக்ர் எண்ணியைத் தட்டுங்கள்”</b> பொத்தானை அழுத்துங்கள்.<br>3️⃣ பெரிய வட்டத்தைத் தட்டுங்கள்: சுப்ஹானல்லாஹ் 33, அல்ஹம்துலில்லாஹ் 33, அல்லாஹு அக்பர் 33, பிறகு இறுதி துஆ ஒரு முறை. <b>அத்கார் ✓</b> குறி தானாகவே வரும் — கையால் குறிக்க வேண்டாம்.</div>
 <input id="tname" type="text" autocomplete="name" placeholder="Your name / உங்கள் பெயர்" aria-label="Your name">
 <div class="rings">
 <div class="ring" id="todayRing"><div><b id="todayPct">0%</b><small>Today<br>இன்று</small></div></div>
@@ -88,8 +94,8 @@ a.join{display:block;margin-top:22px;background:#25d366;color:#06351f;text-decor
 <div class="ring month" id="monthRing"><div><b id="monthPct">0%</b><small id="monthRingLabel">This Month<br>இந்த மாதம்</small></div></div>
 </div>
 <div class="overall"><b id="overallText">Overall Completion: 0 / 0 · 0%</b><br><span>மொத்த நிறைவு — all days tracked on this device / இந்தச் சாதனத்தில் கண்காணித்த எல்லா நாட்களும்</span><div class="obar"><div id="overallFill"></div></div></div>
-<div class="phead"><span>Prayer<br>தொழுகை</span><span>Prayed<br>தொழுதேன்</span><span>Adhkar 🔒<br>அத்கார்</span></div>
-<div id="prayers"><div class="prow" data-prayer="Fajr"><button type="button" class="pname" aria-label="Select Fajr">Fajr<small>ஃபஜ்ர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Fajr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Fajr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span></div><div class="prow" data-prayer="Dhuhr"><button type="button" class="pname" aria-label="Select Dhuhr">Dhuhr<small>ளுஹர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Dhuhr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Dhuhr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span></div><div class="prow" data-prayer="Asr"><button type="button" class="pname" aria-label="Select Asr">Asr<small>அஸர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Asr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Asr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span></div><div class="prow" data-prayer="Maghrib"><button type="button" class="pname" aria-label="Select Maghrib">Maghrib<small>மஃரிப்</small></button><input type="checkbox" data-kind="prayed" aria-label="Maghrib prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Maghrib dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span></div><div class="prow" data-prayer="Isha"><button type="button" class="pname" aria-label="Select Isha">Isha<small>இஷா</small></button><input type="checkbox" data-kind="prayed" aria-label="Isha prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Isha dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span></div></div>
+<div class="phead"><span>Prayer<br>தொழுகை</span><span>Prayed<br>தொழுதேன்</span><span>Adhkar ✓<br>அத்கார்</span></div>
+<div id="prayers"><div class="prow" data-prayer="Fajr"><button type="button" class="pname" aria-label="Select Fajr">Fajr<small>ஃபஜ்ர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Fajr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Fajr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span><button type="button" class="tapbtn" data-tap="Fajr">👆 Tap Dhikr Counter — Fajr<small>திக்ர் எண்ணியைத் தட்டுங்கள் — ஃபஜ்ர்</small></button></div><div class="prow" data-prayer="Dhuhr"><button type="button" class="pname" aria-label="Select Dhuhr">Dhuhr<small>ளுஹர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Dhuhr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Dhuhr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span><button type="button" class="tapbtn" data-tap="Dhuhr">👆 Tap Dhikr Counter — Dhuhr<small>திக்ர் எண்ணியைத் தட்டுங்கள் — ளுஹர்</small></button></div><div class="prow" data-prayer="Asr"><button type="button" class="pname" aria-label="Select Asr">Asr<small>அஸர்</small></button><input type="checkbox" data-kind="prayed" aria-label="Asr prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Asr dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span><button type="button" class="tapbtn" data-tap="Asr">👆 Tap Dhikr Counter — Asr<small>திக்ர் எண்ணியைத் தட்டுங்கள் — அஸர்</small></button></div><div class="prow" data-prayer="Maghrib"><button type="button" class="pname" aria-label="Select Maghrib">Maghrib<small>மஃரிப்</small></button><input type="checkbox" data-kind="prayed" aria-label="Maghrib prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Maghrib dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span><button type="button" class="tapbtn" data-tap="Maghrib">👆 Tap Dhikr Counter — Maghrib<small>திக்ர் எண்ணியைத் தட்டுங்கள் — மஃரிப்</small></button></div><div class="prow" data-prayer="Isha"><button type="button" class="pname" aria-label="Select Isha">Isha<small>இஷா</small></button><input type="checkbox" data-kind="prayed" aria-label="Isha prayed today"><span class="lockwrap"><input type="checkbox" data-kind="dhikr" disabled aria-label="Isha dua and dhikr after prayer done today (locked - complete the counter to earn this tick)"><span class="lock" aria-hidden="true">🔒</span></span><button type="button" class="tapbtn" data-tap="Isha">👆 Tap Dhikr Counter — Isha<small>திக்ர் எண்ணியைத் தட்டுங்கள் — இஷா</small></button></div></div>
 <div class="tstatus" id="tstatus"></div>
 <div class="monthhead"><button type="button" class="mnav" id="prevWeek" aria-label="Previous week">‹</button>
 <h3>Weekly View<br>வாரக் காட்சி</h3>
@@ -114,7 +120,7 @@ a.join{display:block;margin-top:22px;background:#25d366;color:#06351f;text-decor
 <div id="sstatus" role="status"></div>
 </div>
 </section>
-<div class="dots" id="dots">● ○ ○</div>
+<div id="counter"></div><div class="dots" id="dots">● ○ ○</div>
 <div class="ar" id="ar">سُبْحَانَ اللَّه</div><div class="en" id="en">Subhanallah</div><div class="ta" id="ta">அல்லாஹ் தூய்மையானவன்</div>
 <button id="tap" aria-label="Tap to count">0</button>
 <div class="of" id="of">Tap the circle / வட்டத்தைத் தட்டுங்கள் — 0 / 33</div>
@@ -202,23 +208,24 @@ row.classList.toggle('selected',tracker.selected===en);
 row.classList.toggle('complete',!!(r.prayed&&r.dhikr));
 row.querySelector('[data-kind=prayed]').checked=!!r.prayed;
 const abox=row.querySelector('[data-kind=dhikr]');abox.checked=!!r.dhikr;abox.disabled=true;
-row.querySelector('.lock').textContent=r.dhikr?'🔓':'🔒';});
+row.querySelector('.lock').textContent=r.dhikr?'✓':'🔒';const tb=row.querySelector('.tapbtn');if(tb){tb.classList.toggle('done',!!r.dhikr);tb.innerHTML=r.dhikr?'✓ Adhkar Done — '+en+'<small>அத்கார் முடிந்தது ✓</small>':'👆 Tap Dhikr Counter — '+en+'<small>திக்ர் எண்ணியைத் தட்டுங்கள்</small>';}});
 const ticks=dayTicks(todayKey()),pct=ticks*10;
 $('todayPct').textContent=pct+'%';$('todayRing').style.setProperty('--p',pct);
-$('tstatus').textContent=msg||((tracker.selected?'Selected: '+tracker.selected+' • ':'Select a prayer, then count below • ')+'Today '+ticks+' / 10 ticks • '+pct+'%');
+$('tstatus').textContent=msg||((tracker.selected?'Selected: '+tracker.selected+' • ':'Press a yellow Tap Dhikr Counter button below • ')+'Today '+ticks+' / 10 ticks • '+pct+'%');
 renderWeek();renderMonth();renderOverall();}
 document.querySelectorAll('.prow').forEach(row=>{const en=row.dataset.prayer;
 row.querySelectorAll('input[data-kind=prayed]').forEach(box=>{
 box.onclick=e=>e.stopPropagation();
 box.onchange=()=>{ensureToday(en)[box.dataset.kind]=box.checked;saveTracker();renderTracker();};});
-row.onclick=()=>{tracker.selected=en;tracker.selectedDate=todayKey();saveTracker();renderTracker();};});
+row.onclick=()=>{tracker.selected=en;tracker.selectedDate=todayKey();saveTracker();renderTracker();};
+const tb=row.querySelector('.tapbtn');if(tb)tb.onclick=e=>{e.stopPropagation();tracker.selected=en;tracker.selectedDate=todayKey();saveTracker();s=0;c=0;show();renderTracker('Counting for '+en+' — tap the big circle below 👇');document.getElementById('counter').scrollIntoView({behavior:'smooth',block:'start'});};});
 $('prevWeek').onclick=()=>{weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()-7);renderTracker();};
 $('nextWeek').onclick=()=>{weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+7);renderTracker();};
 $('prevMonth').onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--;}renderTracker();};
 $('nextMonth').onclick=()=>{viewM++;if(viewM>11){viewM=0;viewY++;}renderTracker();};
 function markSelectedDone(){if(tracker.selected){ensureToday(tracker.selected).dhikr=true;saveTracker();
-renderTracker(tracker.selected+' adhkar unlocked and ticked for today 🔓✓');}
-else{renderTracker('Completed ✓ — now select a prayer above and count again for it, so its locked Adhkar box 🔒 can unlock.');}}
+renderTracker('✓ '+tracker.selected+' Adhkar done and ticked for today');}
+else{renderTracker('Completed ✓ — press the yellow Tap Dhikr Counter button for a prayer above, then count, and its Adhkar tick will come automatically.');}}
 $('tdate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('tname').value=tracker.name;
 $('tname').addEventListener('input',e=>{tracker.name=e.target.value;saveTracker();});
