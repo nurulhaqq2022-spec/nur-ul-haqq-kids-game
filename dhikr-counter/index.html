@@ -135,6 +135,8 @@ a.join{display:block;margin-top:22px;background:#25d366;color:#06351f;text-decor
 <div id="monthTitle"></div>
 <div class="cal" id="calendar"></div>
 <div class="detail" id="dayDetail"></div>
+<button type="button" class="pdfbtn" id="monthPdfBtn">📄 Download / Print Monthly PDF<small>மாத PDF பதிவிறக்கம் / அச்சிடுங்கள்</small></button>
+<div class="pdfhint">Prints the month shown above — choose “Save as PDF”.<br>மேலே காட்டும் மாதம் வரும் — “Save as PDF” தேர்வு செய்யுங்கள்.</div>
 <div class="tprivate">🔒 Private: your name and ticks are saved only on this device, day by day for the monthly view. Nothing is sent anywhere, and there is no leaderboard.<br>தனிப்பட்டது: உங்கள் பெயரும் குறிகளும் இந்தச் சாதனத்தில் மட்டுமே, மாதக் காட்சிக்காக நாள் வாரியாகச் சேமிக்கப்படும். எங்கும் அனுப்பப்படாது.</div>
 
 <div class="signup"><p>✨ Updated version coming soon, in shaa Allah<br>✨ புதுப்பிக்கப்பட்ட பதிப்பு விரைவில் வரும், இன் ஷா அல்லாஹ்</p></div>
@@ -175,29 +177,32 @@ function dayTicks(key){const day=tracker.days[key]||{};let n=0;
 PRAYERS.forEach(([en])=>{const r=day[en]||{};if(r.prayed)n++;if(r.dhikr)n++;});return n;}
 function ensureToday(en){const k=todayKey();if(!tracker.days[k])tracker.days[k]={};
 if(!tracker.days[k][en])tracker.days[k][en]={prayed:false,dhikr:false};return tracker.days[k][en];}
+const START=new Date(2027,0,1),STARTKEY='2027-01-01';
 const now0=new Date();let viewY=now0.getFullYear(),viewM=now0.getMonth(),detailKey=todayKey();
-let weekStart=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate()-now0.getDay());
+if(viewY<2027||(viewY===2027&&viewM<0)){viewY=2027;viewM=0;}
+if(detailKey<STARTKEY)detailKey=STARTKEY;
+function anchoredWeekStart(d){const base=new Date(d.getFullYear(),d.getMonth(),d.getDate());if(base<=START)return new Date(START);const diff=Math.floor((base-START)/86400000);return new Date(2027,0,1+Math.floor(diff/7)*7);}
+let weekStart=anchoredWeekStart(now0);
 function keyOf(d){return dkey(d.getFullYear(),d.getMonth(),d.getDate());}
-function renderWeek(){const thisWeekStart=new Date(now0.getFullYear(),now0.getMonth(),now0.getDate()-now0.getDay());
+function renderWeek(){const thisWeekStart=anchoredWeekStart(now0);
 const isCurrent=keyOf(weekStart)===keyOf(thisWeekStart);let ticks=0,elapsed=0,cells='';
 const names=['Su','Mo','Tu','We','Th','Fr','Sa'];
 for(let i=0;i<7;i++){const d=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+i);
 const k=keyOf(d),pct=dayTicks(k)*10,future=d>new Date(now0.getFullYear(),now0.getMonth(),now0.getDate());
 if(!future){ticks+=dayTicks(k);elapsed++;}
 const bg=pct===100?'background:#ffd782;color:#0d4d4a':(pct>0?'background:rgba(37,211,102,'+(0.25+pct/100*0.65)+')':'');
-cells+='<button type="button" class="day'+(future?' future':'')+(k===todayKey()?' today':'')+(k===detailKey?' viewing':'')+'" data-day="'+k+'" style="'+bg+'" '+(future?'disabled':'')+'>'+names[i]+' '+d.getDate()+'<small>'+(future?'':(pct===100?'✓ 100%':pct+'%'))+'</small></button>';}
+cells+='<button type="button" class="day'+(future?' future':'')+(k===todayKey()?' today':'')+(k===detailKey?' viewing':'')+'" data-day="'+k+'" style="'+bg+'" '+(future?'disabled':'')+'>'+names[d.getDay()]+' '+d.getDate()+'<small>'+(future?'':(pct===100?'✓ 100%':pct+'%'))+'</small></button>';}
 const wpct=elapsed?Math.round(ticks/(elapsed*10)*100):0;
 $('weekPct').textContent=wpct+'%';$('weekRing').style.setProperty('--p',wpct);
 $('weekRingLabel').innerHTML=isCurrent?'This Week<br>இந்த வாரம்':'Week of<br>'+weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const weekEnd=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+6);
 $('weekTitle').textContent=weekStart.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+weekEnd.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' • '+ticks+' / '+(elapsed*10)+' ticks • '+wpct+'% complete'+(isCurrent?' (days so far)':'');
-$('nextWeek').disabled=isCurrent;$('weekGrid').innerHTML=cells;
+$('nextWeek').disabled=isCurrent;$('prevWeek').disabled=keyOf(weekStart)<=STARTKEY;$('weekGrid').innerHTML=cells;
 document.querySelectorAll('#weekGrid .day[data-day]').forEach(b=>{b.onclick=()=>{detailKey=b.dataset.day;renderTracker();};});}
-function renderOverall(){const keys=Object.keys(tracker.days).filter(k=>k<=todayKey()).sort();
+function renderOverall(){const keys=Object.keys(tracker.days).filter(k=>k>=STARTKEY&&k<=todayKey()).sort();
 let ticks=0;keys.forEach(k=>ticks+=dayTicks(k));
-let possible=0;
-if(keys.length){const first=new Date(keys[0]+'T00:00:00'),today=new Date(todayKey()+'T00:00:00');
-possible=(Math.round((today-first)/86400000)+1)*10;}
+const today=new Date(todayKey()+'T00:00:00');
+let possible=today>=START?(Math.round((today-START)/86400000)+1)*10:0;
 const pct=possible?Math.round(ticks/possible*100):0;
 $('overallText').textContent='Overall Completion: '+ticks+' / '+possible+' · '+pct+'%';
 $('overallFill').style.width=pct+'%';}
@@ -208,7 +213,7 @@ for(let d=1;d<=upto;d++)ticks+=dayTicks(dkey(viewY,viewM,d));
 const mpct=upto?Math.round(ticks/(upto*10)*100):0;
 $('monthPct').textContent=mpct+'%';$('monthRingLabel').innerHTML=isCurrent?'This Month<br>இந்த மாதம்':first.toLocaleDateString('en-GB',{month:'short',year:'numeric'});$('monthRing').style.setProperty('--p',mpct);
 $('monthTitle').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+' • '+mpct+'% complete'+(isCurrent?' (days so far)':'');
-$('nextMonth').disabled=isCurrent;
+$('nextMonth').disabled=isCurrent;$('prevMonth').disabled=(viewY===2027&&viewM===0);
 let cells=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>'<div class="dow">'+d+'</div>').join('');
 for(let i=0;i<first.getDay();i++)cells+='<div></div>';
 for(let d=1;d<=dim;d++){const k=dkey(viewY,viewM,d),pct=dayTicks(k)*10,future=isCurrent&&d>now0.getDate();
@@ -239,9 +244,9 @@ box.onclick=e=>e.stopPropagation();
 box.onchange=()=>{ensureToday(en)[box.dataset.kind]=box.checked;saveTracker();renderTracker();};});
 row.onclick=()=>{tracker.selected=en;tracker.selectedDate=todayKey();saveTracker();renderTracker();};
 const tb=row.querySelector('.tapbtn');if(tb)tb.onclick=e=>{e.stopPropagation();tracker.selected=en;tracker.selectedDate=todayKey();saveTracker();s=0;c=0;show();renderTracker('Counting for '+en+' — tap the big circle below 👇');document.getElementById('counter').scrollIntoView({behavior:'smooth',block:'start'});};});
-$('prevWeek').onclick=()=>{weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()-7);renderTracker();};
+$('prevWeek').onclick=()=>{if(keyOf(weekStart)<=STARTKEY)return;weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()-7);if(weekStart<START)weekStart=new Date(START);renderTracker();};
 $('nextWeek').onclick=()=>{weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+7);renderTracker();};
-$('prevMonth').onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--;}renderTracker();};
+$('prevMonth').onclick=()=>{if(viewY===2027&&viewM===0)return;viewM--;if(viewM<0){viewM=11;viewY--;}if(viewY<2027){viewY=2027;viewM=0;}renderTracker();};
 $('nextMonth').onclick=()=>{viewM++;if(viewM>11){viewM=0;viewY++;}renderTracker();};
 function markSelectedDone(){if(tracker.selected){ensureToday(tracker.selected).dhikr=true;saveTracker();
 renderTracker('✓ '+tracker.selected+' Adhkar done and ticked for today');}
@@ -255,7 +260,8 @@ saveTracker();renderTracker();
 
 /* ===== Weekly PDF / print ===== */
 function escHtml(t){return String(t||'').replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
-function buildPrintSheet(){
+let printMode='weekly';
+function buildPrintSheet(){if(printMode==='monthly'){buildMonthlyPrintSheet();return;}
 const weekEnd=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+6);
 const fmt=function(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});};
 const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -266,7 +272,7 @@ const k=keyOf(d),day=tracker.days[k]||{};ticks+=dayTicks(k);
 let cells='';
 PRAYERS.forEach(function(pr){const r=day[pr[0]]||{};
 cells+='<td><span class="tick '+(r.prayed?'done':'miss')+'">'+(r.prayed?'✓':'☐')+'</span> Prayed<small>தொழுதேன்</small><span class="tick '+(r.dhikr?'done':'miss')+'">'+(r.dhikr?'✓':'☐')+'</span> Adhkar<small>அத்கார்</small></td>';});
-rows+='<tr><td class="daycell">'+dayNames[i]+'<small>'+fmt(d)+'</small></td>'+cells+'<td><b>'+dayTicks(k)+' / 10</b><small>'+(dayTicks(k)*10)+'%</small></td></tr>';}
+rows+='<tr><td class="daycell">'+dayNames[d.getDay()]+'<small>'+fmt(d)+'</small></td>'+cells+'<td><b>'+dayTicks(k)+' / 10</b><small>'+(dayTicks(k)*10)+'%</small></td></tr>';}
 const pct=Math.round(ticks/70*100);
 let head='<th>Day<small>நாள்</small></th>';
 PRAYERS.forEach(function(pr){head+='<th>'+pr[0]+'<small>'+pr[1]+'</small></th>';});
@@ -279,7 +285,27 @@ $('printSheet').innerHTML='<h1>Weekly Salah &amp; Adhkar Tracker</h1>'
 +'<div class="ptotal">Week total / வார மொத்தம்: '+ticks+' / 70 ticks · '+pct+'% complete</div>'
 +'<div class="pfoot">✓ = done · ☐ = not yet. Adhkar = 33 Subhanallah + 33 Alhamdulillah + 33 Allahu Akbar + closing dua + Ayatul Kursi (Quran 2:255) after Salah.<br>'
 +'Sahih Muslim 595a (Grade: Sahih) • Sahih Muslim 597 (Grade: Sahih) • SISTERS ONLY CLASSES</div>';}
-$('pdfBtn').onclick=function(){buildPrintSheet();window.print();};
+function buildMonthlyPrintSheet(){
+const first=new Date(viewY,viewM,1),dim=new Date(viewY,viewM+1,0).getDate();
+const fmt=function(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});};
+const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let ticks=0,rows='';
+for(let dd=1;dd<=dim;dd++){const d=new Date(viewY,viewM,dd),k=keyOf(d),day=tracker.days[k]||{};ticks+=dayTicks(k);
+let cells='';PRAYERS.forEach(function(pr){const r=day[pr[0]]||{};
+cells+='<td><span class="tick '+(r.prayed?'done':'miss')+'">'+(r.prayed?'✓':'☐')+'</span> Prayed<small>தொழுதேன்</small><span class="tick '+(r.dhikr?'done':'miss')+'">'+(r.dhikr?'✓':'☐')+'</span> Adhkar<small>அத்கார்</small></td>';});
+rows+='<tr><td class="daycell">'+dayNames[d.getDay()]+'<small>'+fmt(d)+'</small></td>'+cells+'<td><b>'+dayTicks(k)+' / 10</b><small>'+(dayTicks(k)*10)+'%</small></td></tr>';}
+const possible=dim*10,pct=Math.round(ticks/possible*100);
+let head='<th>Day<small>நாள்</small></th>';PRAYERS.forEach(function(pr){head+='<th>'+pr[0]+'<small>'+pr[1]+'</small></th>';});head+='<th>Total<small>மொத்தம்</small></th>';
+$('printSheet').innerHTML='<h1>Monthly Salah &amp; Adhkar Tracker</h1>'
++'<div class="psub">மாதத் தொழுகை &amp; அத்கார் கண்காணிப்பு — Nur-ul-Haqq Online Madrasa</div>'
++'<div class="pmeta"><b>Name / பெயர்:</b> '+(escHtml(tracker.name.trim())||'________________')+'<br>'
++'<b>Month / மாதம்:</b> '+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</div>'
++'<table><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>'
++'<div class="ptotal">Month total / மாத மொத்தம்: '+ticks+' / '+possible+' ticks · '+pct+'% complete</div>'
++'<div class="pfoot">✓ = done · ☐ = not yet. Adhkar = 33 Subhanallah + 33 Alhamdulillah + 33 Allahu Akbar + closing dua + Ayatul Kursi (Quran 2:255) after Salah.<br>'
++'Sahih Muslim 595a (Grade: Sahih) • Sahih Muslim 597 (Grade: Sahih) • SISTERS ONLY CLASSES</div>';}
+$('pdfBtn').onclick=function(){printMode='weekly';buildPrintSheet();window.print();};
+$('monthPdfBtn').onclick=function(){printMode='monthly';buildPrintSheet();window.print();};
 window.addEventListener('beforeprint',buildPrintSheet);
 
 function show(){const st=stages[s];$('ar').textContent=st.ar;$('ar').style.fontSize=s===4?'30px':s===3?'34px':'52px';$('en').textContent=st.en;$('en').style.fontSize=s>=3?'19px':'30px';$('ta').textContent=st.ta;$('tap').textContent=c;$('of').textContent=(s<3?'Tap the circle / வட்டத்தைத் தட்டுங்கள் — ':s===4?'Read Ayatul Kursi, then tap once / ஆயத்துல் குர்ஸியை ஓதி ஒரு முறை தட்டுங்கள் — ':'Say once, then tap / ஒரு முறை சொல்லித் தட்டுங்கள் — ')+c+' / '+st.n;$('fill').style.width=(c/st.n*100)+'%';$('dots').textContent=[0,1,2,3,4].map(i=>i<s?'●':i===s?'◉':'○').join(' ');}
