@@ -38,7 +38,7 @@ footer{text-align:center;padding:20px;color:#47665a;font-weight:700}
 <button onclick="emailLogin()">Login / உள்நுழை ▶</button>
 </div>
 <p id="authMsg" style="font-weight:700;color:#0d4d3a"></p>
-<p style="color:#678">Sample profile — saved only on this device for now. Real email accounts for all sisters will come in the updated version, in shaa Allah. / இது மாதிரி சுயவிவரம்; இப்போதைக்கு இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p>
+<p id="storageNote" style="color:#678">Sample profile — saved only on this device for now. / இது மாதிரி சுயவிவரம்; இப்போதைக்கு இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p>
 </section>
 
 <section class="card hidden" id="dash">
@@ -67,6 +67,19 @@ footer{text-align:center;padding:20px;color:#47665a;font-weight:700}
 <p>Daily reminders, quizzes and class announcements on our WhatsApp Channel.</p>
 <a href="https://whatsapp.com/channel/0029Vb7tI0d2P59iRW80yM1q"><button>Join WhatsApp Channel / இணையுங்கள்</button></a></section>
 </div><footer>NUR-UL-HAQQ ONLINE MADRASA • SISTERS ONLY CLASSES</footer>
+
+<script>
+/* Safaa: paste the Firebase web-app config values here when the console provides them.
+   Firebase web config identifies the project; access is protected by Auth + Firestore rules. */
+window.NUH_FIREBASE_CONFIG={
+  apiKey:"",
+  authDomain:"nur-ul-haqq.firebaseapp.com",
+  projectId:"nur-ul-haqq",
+  storageBucket:"nur-ul-haqq.firebasestorage.app",
+  messagingSenderId:"",
+  appId:""
+};
+</script>
 <script>
 const COURSES=[["Ijazah — Tuhfatul Athfal","துஹ்ஃபதுல் அத்ஃபால் இஜாஸா","Memorise the 61-verse Tajweed poem of Imam Sulayman al-Jamzuri with meaning, recitation and Ijazah preparation. / 61 வசன தஜ்வீத் கவிதையைப் பொருளுடன் மனப்பாடம் செய்யுங்கள்.","Course Fee: ₹2,500 / கட்டணம்: ₹2,500"],["Quran Tilawah","குர்ஆன் திலாவத்","Recite the Quran beautifully with correct pronunciation.","Course Fee: ₹200 / month — கட்டணம்: மாதம் ₹200"],["Tajweed — Basic Level","தஜ்வீத் — அடிப்படை நிலை","Learn the foundation rules of recitation step by step. / தஜ்வீதின் அடிப்படை விதிகளைப் படிப்படியாகக் கற்கவும்.","Course Fee: ₹2,000 / கட்டணம்: ₹2,000"],["Tajweed — Intermediate Level","தஜ்வீத் — இடைநிலை","Continue to the next level of Tajweed rules with deeper practice. / அடுத்த நிலை தஜ்வீத் விதிகளை ஆழமான பயிற்சியுடன் கற்கவும்.","Course Fee: ₹2,000 / கட்டணம்: ₹2,000"],["Hifdh","ஹிஃப்த்","Memorise the Quran with a steady daily plan.","Course Fee: ₹200 / month — கட்டணம்: மாதம் ₹200"],["Asmaul Husna Memorization","அஸ்மாஉல் ஹுஸ்னா","Memorise Allah's beautiful names with meanings.","Course Fee: ₹400 / கட்டணம்: ₹400"],["Ijazah — Nadhm an Nailee","நத்ம் அன் நாயிலி இஜாஸா","Memorise the poem of Makki and Madani Surahs with meaning and Ijazah preparation.","Course Fee: ₹350 / கட்டணம்: ₹350"],["Ijazah — Bayqooniyyah","பைகூனிய்யா இஜாஸா","Memorise the 34-verse poem of Hadith terminology with explanation and Ijazah preparation.","Course Fee: ₹2,000 / கட்டணம்: ₹2,000"],["Kids Classes","குழந்தைகள் வகுப்புகள்","Quran and Islamic studies for children.","Course Fee: Based on assessment and batch / கட்டணம்: மதிப்பீடு மற்றும் பேட்ச் அடிப்படையில்"],["Spoken English","ஆங்கிலம் பேசுதல்","Speak English with confidence, sisters.","Course Fee: Based on assessment and batch / கட்டணம்: மதிப்பீடு மற்றும் பேட்ச் அடிப்படையில்"],["Seerah — Ar-Raheequl Makhtum","சீரா","Read the life of Prophet Muhammad ﷺ together.","Course Fee: ₹300 / month — கட்டணம்: மாதம் ₹300"],["Hadith Courses","ஹதீஸ்","Learn authentic hadith with understanding.","Course Fee: ₹300 / month — கட்டணம்: மாதம் ₹300"],["Aqeedah","அகீதா","Learn correct belief: knowing Allah, Tawhid, the pillars of Iman and the Hereafter, with Quran and authentic Hadith. / சரியான நம்பிக்கை: அல்லாஹ்வை அறிதல், தவ்ஹீத், ஈமானின் தூண்கள், மறுமை.","Course Fee: ₹300 / month — கட்டணம்: மாதம் ₹300"],["New Muslim","புதிய முஸ்லிம்","A gentle beginning for new Muslims: knowing Allah, Shahadah, Salah, purification and daily Islamic life, step by step. / புதிய முஸ்லிம்களுக்கு மென்மையான தொடக்கம்: அல்லாஹ்வை அறிதல், ஷஹாதா, தொழுகை, தூய்மை, தினசரி வாழ்க்கை.","Course Fee: ₹500 / கட்டணம்: ₹500"]];
 const TUHFA=[
@@ -92,30 +105,119 @@ $("courseSel").innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).join("");$("
 function renderLessons(course){const key=Object.keys(ALL_LESSONS).find(k=>course.includes(k));const list=course.includes("Tuhfatul")?TUHFA:(key?ALL_LESSONS[key]:LESSONS);const done=JSON.parse(localStorage.getItem("nuh_done_"+course)||"[]");
 $("lessons").innerHTML=list.map((l,i)=>`<div class="lesson"><details ${i==0?"open":""}><summary>${l[0]}<br><small>${l[1]}</small></summary><div class="detail">${l[2]?`<div class="arabic">${l[2]}</div>`:""}<p>${l[3]}</p></div></details><button onclick="toggleDone('${course.replace(/'/g,"")}',${i},${list.length})">${done.includes(i)?"✅ Done":"▶ Mark Done"}</button></div>`).join("");
 const pct=list.length?Math.round(done.length/list.length*100):0;$("prog").style.width=pct+"%";$("progTxt").textContent=pct+"% complete ("+done.length+"/"+list.length+" lessons) / முடிந்தது"}
-function toggleDone(course,i,total){let done=JSON.parse(localStorage.getItem("nuh_done_"+course)||"[]");done=done.includes(i)?done.filter(x=>x!=i):[...done,i];localStorage.setItem("nuh_done_"+course,JSON.stringify(done));renderLessons(course)}
+async function toggleDone(course,i,total){let done=JSON.parse(localStorage.getItem("nuh_done_"+course)||"[]");done=done.includes(i)?done.filter(x=>x!=i):[...done,i];localStorage.setItem("nuh_done_"+course,JSON.stringify(done));renderLessons(course);const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(FIREBASE_READY&&s?.uid){try{await saveFirestoreProfile(s)}catch(e){console.warn("Progress sync failed",e)}}}
 function pick(c){authTab(true);$("courseSel").value=c;window.scrollTo({top:0,behavior:"smooth"});$("name").focus()}
 function authTab(create){$("createBox").classList.toggle("hidden",!create);$("loginBox").classList.toggle("hidden",create);$("tabCreate").classList.toggle("alt",!create);$("tabLogin").classList.toggle("alt",create);$("authMsg").textContent=""}
 async function hashPw(pw,salt){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 function getUsers(){try{return JSON.parse(localStorage.getItem("nuh_lms_users")||"{}")}catch(e){return{}}}
+const FIREBASE_CONFIG=window.NUH_FIREBASE_CONFIG||{};
+const FIREBASE_READY=Boolean(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.appId&&FIREBASE_CONFIG.projectId);
+let fb=null,fbInitPromise=null;
+function setStorageNote(){const el=$("storageNote");if(el&&FIREBASE_READY)el.textContent="Your email profile, course and progress are saved securely to your Nur-ul-Haqq account. / உங்கள் மின்னஞ்சல் சுயவிவரம், பாடம் மற்றும் முன்னேற்றம் பாதுகாப்பாகச் சேமிக்கப்படும்."}
+async function initFirebase(){
+  if(!FIREBASE_READY)return null;
+  if(fb)return fb;
+  if(fbInitPromise)return fbInitPromise;
+  fbInitPromise=(async()=>{
+    const appMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const authMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+    const fsMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const app=appMod.initializeApp(FIREBASE_CONFIG);
+    fb={app,auth:authMod.getAuth(app),db:fsMod.getFirestore(app),authMod,fsMod};
+    authMod.onAuthStateChanged(fb.auth,async user=>{
+      if(!user)return;
+      try{await loadFirestoreProfile(user)}catch(e){console.warn("Profile load failed",e)}
+    });
+    return fb;
+  })();
+  return fbInitPromise;
+}
+function applyProgress(progress){
+  if(!progress||typeof progress!=="object")return;
+  Object.entries(progress).forEach(([course,done])=>{
+    if(Array.isArray(done))localStorage.setItem("nuh_done_"+course,JSON.stringify(done));
+  });
+}
+function collectProgress(){
+  const progress={};
+  COURSES.forEach(c=>{
+    try{const done=JSON.parse(localStorage.getItem("nuh_done_"+c[0])||"[]");if(done.length)progress[c[0]]=done}catch(e){}
+  });
+  return progress;
+}
+async function loadFirestoreProfile(user){
+  const f=await initFirebase();if(!f||!user)return null;
+  const ref=f.fsMod.doc(f.db,"students",user.uid);
+  const snap=await f.fsMod.getDoc(ref);
+  if(!snap.exists())return null;
+  const d=snap.data();
+  const session={uid:user.uid,n:d.name||user.displayName||"Sister",c:d.course||COURSES[0][0],email:d.email||user.email,feeStatus:d.feeStatus||"Pending / நிலுவையில்"};
+  applyProgress(d.progress);
+  localStorage.setItem("nuh_lms",JSON.stringify(session));
+  show();
+  return session;
+}
+async function saveFirestoreProfile(session,extra={}){
+  const f=await initFirebase();if(!f||!session?.uid)return false;
+  const ref=f.fsMod.doc(f.db,"students",session.uid);
+  await f.fsMod.setDoc(ref,{
+    name:session.n,email:session.email,course:session.c,
+    feeStatus:session.feeStatus||"Pending / நிலுவையில்",
+    progress:collectProgress(),updatedAt:f.fsMod.serverTimestamp(),...extra
+  },{merge:true});
+  return true;
+}
+function firebaseError(e){
+  const code=e?.code||"";
+  if(code.includes("email-already-in-use"))return "This email already has a profile — please login / இந்த மின்னஞ்சலில் ஏற்கனவே சுயவிவரம் உள்ளது, உள்நுழையுங்கள்";
+  if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Email or password is incorrect — try again / மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு, மீண்டும் முயற்சி செய்யுங்கள்";
+  if(code.includes("weak-password"))return "Password must be at least 6 characters / கடவுச்சொல் குறைந்தது 6 எழுத்துகள்";
+  if(code.includes("permission-denied"))return "Profile permission is not ready yet — please inform the madrasa admin / சுயவிவர அனுமதி இன்னும் தயாராகவில்லை, நிர்வாகியிடம் தெரிவியுங்கள்";
+  if(code.includes("network"))return "Internet connection problem — try again / இணைய இணைப்பில் சிக்கல், மீண்டும் முயற்சி செய்யுங்கள்";
+  return "Something went wrong — please try again / ஏதோ சிக்கல், மீண்டும் முயற்சி செய்யுங்கள்";
+}
 async function createProfile(){const n=$("name").value.trim(),email=$("email").value.trim().toLowerCase(),pw=$("password").value,c=$("courseSel").value;
 if(!n){$("authMsg").textContent="Please write your name / பெயரை எழுதுங்கள்";return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("authMsg").textContent="Please write a correct email / சரியான மின்னஞ்சல் எழுதுங்கள்";return}
 if(pw.length<6){$("authMsg").textContent="Password must be at least 6 characters / கடவுச்சொல் குறைந்தது 6 எழுத்துகள்";return}
+if(FIREBASE_READY){
+  try{
+    $("authMsg").textContent="Creating your profile… / சுயவிவரம் உருவாக்கப்படுகிறது…";
+    const f=await initFirebase();
+    const cred=await f.authMod.createUserWithEmailAndPassword(f.auth,email,pw);
+    await f.authMod.updateProfile(cred.user,{displayName:n}).catch(()=>{});
+    const session={uid:cred.user.uid,n,c,email,feeStatus:'Pending / நிலுவையில்'};
+    await saveFirestoreProfile(session,{createdAt:f.fsMod.serverTimestamp()});
+    localStorage.setItem("nuh_lms",JSON.stringify(session));show();
+  }catch(e){$("authMsg").textContent=firebaseError(e);if((e?.code||"").includes("email-already-in-use")){authTab(false);$("loginEmail").value=email}}
+  return;
+}
 const users=getUsers();if(users[email]){$("authMsg").textContent="This email already has a profile — please login / இந்த மின்னஞ்சலில் ஏற்கனவே சுயவிவரம் உள்ளது, உள்நுழையுங்கள்";authTab(false);$("loginEmail").value=email;return}
 const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);users[email]={n,c,feeStatus:'Pending / நிலுவையில்',salt,hash:await hashPw(pw,salt),created:new Date().toISOString()};
 localStorage.setItem("nuh_lms_users",JSON.stringify(users));localStorage.setItem("nuh_lms",JSON.stringify({n,c,email,feeStatus:'Pending / நிலுவையில்'}));show()}
-async function emailLogin(){const email=$("loginEmail").value.trim().toLowerCase(),pw=$("loginPassword").value;const u=getUsers()[email];
+async function emailLogin(){const email=$("loginEmail").value.trim().toLowerCase(),pw=$("loginPassword").value;
+if(FIREBASE_READY){
+  try{
+    $("authMsg").textContent="Logging in… / உள்நுழைகிறது…";
+    const f=await initFirebase();
+    const cred=await f.authMod.signInWithEmailAndPassword(f.auth,email,pw);
+    const session=await loadFirestoreProfile(cred.user);
+    if(!session)$("authMsg").textContent="Login successful, but profile details are missing — please inform the madrasa admin / உள்நுழைவு வெற்றி, ஆனால் சுயவிவர விவரம் இல்லை, நிர்வாகியிடம் தெரிவியுங்கள்";
+  }catch(e){$("authMsg").textContent=firebaseError(e)}
+  return;
+}
+const u=getUsers()[email];
 if(!u){$("authMsg").textContent="No profile for this email — please create profile first / இந்த மின்னஞ்சலுக்குச் சுயவிவரம் இல்லை, முதலில் உருவாக்குங்கள்";return}
 if(await hashPw(pw,u.salt)!==u.hash){$("authMsg").textContent="Wrong password, sister — try again / தவறான கடவுச்சொல், மீண்டும் முயற்சி செய்யுங்கள்";return}
 localStorage.setItem("nuh_lms",JSON.stringify({n:u.n,c:u.c,email,feeStatus:u.feeStatus||'Pending / நிலுவையில்'}));show()}
-function saveProfile(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;const n=$("editName").value.trim()||s.n,c=$("editCourse").value;
+async function saveProfile(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;const n=$("editName").value.trim()||s.n,c=$("editCourse").value;
 s.n=n;s.c=c;s.feeStatus=$('editFeeStatus').value;localStorage.setItem("nuh_lms",JSON.stringify(s));
 if(s.email){const users=getUsers();if(users[s.email]){users[s.email].n=n;users[s.email].c=c;users[s.email].feeStatus=s.feeStatus;localStorage.setItem("nuh_lms_users",JSON.stringify(users))}}
-$("profMsg").textContent="✅ Profile saved / சுயவிவரம் சேமிக்கப்பட்டது";show()}
+try{if(FIREBASE_READY&&s.uid)await saveFirestoreProfile(s);$("profMsg").textContent="✅ Profile saved / சுயவிவரம் சேமிக்கப்பட்டது"}catch(e){$("profMsg").textContent=firebaseError(e)}show()}
 function show(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;
 $("loginCard").classList.add("hidden");$("dash").classList.remove("hidden");
 $("welcome").textContent=`Assalamu Alaikum, ${s.n} 🌸`;$("myCourse").textContent=s.c;$("profName").textContent=s.n;$("profEmail").textContent=s.email||"—";$("profCourse").textContent=s.c;$("editName").value=s.n;$("editCourse").value=s.c;const _fee=(COURSES.find(x=>x[0]==s.c)||[])[3]||"Fee: To be updated / கட்டணம்: விரைவில் தெரிவிக்கப்படும்";$("myFee").textContent=_fee;$("profFee").textContent=_fee;$("profFeeStatus").textContent=s.feeStatus||"Pending / நிலுவையில்";$("editFeeStatus").value=s.feeStatus||"Pending / நிலுவையில்";renderLessons(s.c);window.scrollTo(0,0)}
-function logout(){localStorage.removeItem("nuh_lms");location.reload()}
+async function logout(){try{if(FIREBASE_READY){const f=await initFirebase();if(f)await f.authMod.signOut(f.auth)}}catch(e){}localStorage.removeItem("nuh_lms");location.reload()}
 function quiz(b,ok){$("quizMsg").textContent=ok?"✅ Correct! Masha Allah 🌟":"❌ Try again, sister 🤲";}
-show();
+setStorageNote();show();initFirebase().catch(e=>console.warn("Firebase init failed",e));
 </script></body></html>

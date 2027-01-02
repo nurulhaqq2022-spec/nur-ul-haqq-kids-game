@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /students/{uid} {
+      function signedInAsOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validProfile(data) {
+        return data.keys().hasOnly([
+            'name', 'email', 'course', 'feeStatus', 'progress',
+            'createdAt', 'updatedAt'
+          ])
+          && data.name is string
+          && data.name.size() > 0
+          && data.name.size() <= 100
+          && data.email is string
+          && data.email == request.auth.token.email
+          && data.course is string
+          && data.course.size() > 0
+          && data.course.size() <= 120
+          && data.feeStatus is string
+          && data.progress is map;
+      }
+
+      // A sister can read only her own profile. Listing all students is denied.
+      allow get: if signedInAsOwner();
+      allow list: if false;
+
+      // New profiles always begin with fee status Pending.
+      allow create: if signedInAsOwner()
+        && validProfile(request.resource.data)
+        && request.resource.data.feeStatus == 'Pending / நிலுவையில்';
+
+      // A sister may update her name, course and lesson progress, but she
+      // cannot change her email or mark her own fee as paid.
+      allow update: if signedInAsOwner()
+        && validProfile(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.feeStatus == resource.data.feeStatus;
+
+      allow delete: if false;
+    }
+
+    // Everything else is locked by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
