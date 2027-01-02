@@ -23,11 +23,22 @@ footer{text-align:center;padding:20px;color:#47665a;font-weight:700}
 
 <section class="card" id="loginCard">
 <h2>👋 Assalamu Alaikum, Sister / அஸ்ஸலாமு அலைக்கும், சகோதரி</h2>
-<p>Login to see your courses, lessons and progress. / உங்கள் பாடங்களையும் முன்னேற்றத்தையும் பார்க்க உள்நுழையுங்கள்.</p>
-<label>Your Name / உங்கள் பெயர்</label><input id="name" placeholder="e.g. Fatima">
+<p>Create your profile with email, then login to see your courses, lessons and progress. / மின்னஞ்சலுடன் உங்கள் சுயவிவரத்தை உருவாக்கி உள்நுழையுங்கள்.</p>
+<div class="row"><button id="tabCreate" onclick="authTab(true)">Create Profile / சுயவிவரம் உருவாக்கு</button><button id="tabLogin" class="alt" onclick="authTab(false)">Email Login / மின்னஞ்சல் உள்நுழைவு</button></div>
+<div id="createBox">
+<label>Your Name / உங்கள் பெயர்</label><input id="name" placeholder="e.g. Fatima" autocomplete="name">
+<label>Email / மின்னஞ்சல்</label><input id="email" type="email" placeholder="e.g. fatima@gmail.com" autocomplete="email">
+<label>Create Password / கடவுச்சொல் உருவாக்கு</label><input id="password" type="password" placeholder="At least 6 characters" autocomplete="new-password">
 <label>Course / பாடம்</label><select id="courseSel"></select>
-<button onclick="login()">Login / உள்நுழை ▶</button>
-<p style="color:#678">Sample login — your name stays only on this device.</p>
+<button onclick="createProfile()">Create Profile / உருவாக்கு ▶</button>
+</div>
+<div id="loginBox" class="hidden">
+<label>Email / மின்னஞ்சல்</label><input id="loginEmail" type="email" placeholder="e.g. fatima@gmail.com" autocomplete="email">
+<label>Password / கடவுச்சொல்</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+<button onclick="emailLogin()">Login / உள்நுழை ▶</button>
+</div>
+<p id="authMsg" style="font-weight:700;color:#0d4d3a"></p>
+<p style="color:#678">Sample profile — saved only on this device for now. Real email accounts for all sisters will come in the updated version, in shaa Allah. / இது மாதிரி சுயவிவரம்; இப்போதைக்கு இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p>
 </section>
 
 <section class="card hidden" id="dash">
@@ -37,6 +48,11 @@ footer{text-align:center;padding:20px;color:#47665a;font-weight:700}
 <div class="course"><div class="tag">Next Class / அடுத்த வகுப்பு</div><h3>Live Class — Online</h3><p>Join link will appear here before class, in shaa Allah.</p></div>
 <div class="course"><div class="tag">Announcement / அறிவிப்பு</div><h3>Assalamu Alaikum 🌸</h3><p>Complete today's lesson and quiz to keep your streak!</p></div>
 </div>
+<h3>👤 My Profile / என் சுயவிவரம்</h3>
+<div class="course"><p><b>Name:</b> <span id="profName"></span><br><b>Email:</b> <span id="profEmail"></span><br><b>Course:</b> <span id="profCourse"></span></p>
+<label>Edit Name / பெயரை மாற்று</label><input id="editName">
+<label>Change Course / பாடத்தை மாற்று</label><select id="editCourse"></select>
+<button onclick="saveProfile()">Save Profile / சேமி</button><p id="profMsg" style="font-weight:700"></p></div>
 <h3>📚 Lessons / பாடங்கள்</h3><div id="lessons"></div>
 <h3>📝 Quick Quiz / வினாடி வினா</h3>
 <p>Which surah is called “The Opening”? / “தொடக்கம்” என்று அழைக்கப்படும் சூரா எது?</p>
@@ -72,17 +88,33 @@ const ALL_LESSONS={"Quran Tilawah": [["Lesson 1 — Makharij: Correct Letter Sou
 const LESSONS=[["Lesson 1 — Introduction","அறிமுகம்","","Welcome to your course, sister. Lessons will be added here by your teacher, in shaa Allah."],["Lesson 2 — Foundations","அடிப்படைகள்","","Foundations lesson."],["Lesson 3 — Practice","பயிற்சி","","Practice lesson."],["Lesson 4 — Revision & Quiz","மீள்பார்வை","","Revision and quiz."]];
 const $=id=>document.getElementById(id);
 $("courses").innerHTML=COURSES.map((c,i)=>`<div class="course ${i==0?"featured":""}"><span class="tag">${i==0?"⭐ Featured • Ijazah":"Online"} • Tamil + English</span><h3>${c[0]}</h3><div>${c[1]}</div><p>${c[2]}</p><button onclick="pick('${c[0]}')">Enrol / சேருங்கள்</button></div>`).join("");
-$("courseSel").innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).join("");
+$("courseSel").innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).join("");$("editCourse").innerHTML=$("courseSel").innerHTML;
 function renderLessons(course){const key=Object.keys(ALL_LESSONS).find(k=>course.includes(k));const list=course.includes("Tuhfatul")?TUHFA:(key?ALL_LESSONS[key]:LESSONS);const done=JSON.parse(localStorage.getItem("nuh_done_"+course)||"[]");
 $("lessons").innerHTML=list.map((l,i)=>`<div class="lesson"><details ${i==0?"open":""}><summary>${l[0]}<br><small>${l[1]}</small></summary><div class="detail">${l[2]?`<div class="arabic">${l[2]}</div>`:""}<p>${l[3]}</p></div></details><button onclick="toggleDone('${course.replace(/'/g,"")}',${i},${list.length})">${done.includes(i)?"✅ Done":"▶ Mark Done"}</button></div>`).join("");
 const pct=list.length?Math.round(done.length/list.length*100):0;$("prog").style.width=pct+"%";$("progTxt").textContent=pct+"% complete ("+done.length+"/"+list.length+" lessons) / முடிந்தது"}
 function toggleDone(course,i,total){let done=JSON.parse(localStorage.getItem("nuh_done_"+course)||"[]");done=done.includes(i)?done.filter(x=>x!=i):[...done,i];localStorage.setItem("nuh_done_"+course,JSON.stringify(done));renderLessons(course)}
-function pick(c){$("courseSel").value=c;window.scrollTo({top:0,behavior:"smooth"});$("name").focus()}
-function login(){const n=$("name").value.trim();if(!n){alert("Please write your name / பெயரை எழுதுங்கள்");return}
-localStorage.setItem("nuh_lms",JSON.stringify({n,c:$("courseSel").value}));show()}
+function pick(c){authTab(true);$("courseSel").value=c;window.scrollTo({top:0,behavior:"smooth"});$("name").focus()}
+function authTab(create){$("createBox").classList.toggle("hidden",!create);$("loginBox").classList.toggle("hidden",create);$("tabCreate").classList.toggle("alt",!create);$("tabLogin").classList.toggle("alt",create);$("authMsg").textContent=""}
+async function hashPw(pw,salt){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function getUsers(){try{return JSON.parse(localStorage.getItem("nuh_lms_users")||"{}")}catch(e){return{}}}
+async function createProfile(){const n=$("name").value.trim(),email=$("email").value.trim().toLowerCase(),pw=$("password").value,c=$("courseSel").value;
+if(!n){$("authMsg").textContent="Please write your name / பெயரை எழுதுங்கள்";return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("authMsg").textContent="Please write a correct email / சரியான மின்னஞ்சல் எழுதுங்கள்";return}
+if(pw.length<6){$("authMsg").textContent="Password must be at least 6 characters / கடவுச்சொல் குறைந்தது 6 எழுத்துகள்";return}
+const users=getUsers();if(users[email]){$("authMsg").textContent="This email already has a profile — please login / இந்த மின்னஞ்சலில் ஏற்கனவே சுயவிவரம் உள்ளது, உள்நுழையுங்கள்";authTab(false);$("loginEmail").value=email;return}
+const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);users[email]={n,c,salt,hash:await hashPw(pw,salt),created:new Date().toISOString()};
+localStorage.setItem("nuh_lms_users",JSON.stringify(users));localStorage.setItem("nuh_lms",JSON.stringify({n,c,email}));show()}
+async function emailLogin(){const email=$("loginEmail").value.trim().toLowerCase(),pw=$("loginPassword").value;const u=getUsers()[email];
+if(!u){$("authMsg").textContent="No profile for this email — please create profile first / இந்த மின்னஞ்சலுக்குச் சுயவிவரம் இல்லை, முதலில் உருவாக்குங்கள்";return}
+if(await hashPw(pw,u.salt)!==u.hash){$("authMsg").textContent="Wrong password, sister — try again / தவறான கடவுச்சொல், மீண்டும் முயற்சி செய்யுங்கள்";return}
+localStorage.setItem("nuh_lms",JSON.stringify({n:u.n,c:u.c,email}));show()}
+function saveProfile(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;const n=$("editName").value.trim()||s.n,c=$("editCourse").value;
+s.n=n;s.c=c;localStorage.setItem("nuh_lms",JSON.stringify(s));
+if(s.email){const users=getUsers();if(users[s.email]){users[s.email].n=n;users[s.email].c=c;localStorage.setItem("nuh_lms_users",JSON.stringify(users))}}
+$("profMsg").textContent="✅ Profile saved / சுயவிவரம் சேமிக்கப்பட்டது";show()}
 function show(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;
 $("loginCard").classList.add("hidden");$("dash").classList.remove("hidden");
-$("welcome").textContent=`Assalamu Alaikum, ${s.n} 🌸`;$("myCourse").textContent=s.c;renderLessons(s.c);window.scrollTo(0,0)}
+$("welcome").textContent=`Assalamu Alaikum, ${s.n} 🌸`;$("myCourse").textContent=s.c;$("profName").textContent=s.n;$("profEmail").textContent=s.email||"—";$("profCourse").textContent=s.c;$("editName").value=s.n;$("editCourse").value=s.c;renderLessons(s.c);window.scrollTo(0,0)}
 function logout(){localStorage.removeItem("nuh_lms");location.reload()}
 function quiz(b,ok){$("quizMsg").textContent=ok?"✅ Correct! Masha Allah 🌟":"❌ Try again, sister 🤲";}
 show();
