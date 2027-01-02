@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nur-ul-Haqq LMS — Sisters Only Classes</title>
+<meta property="og:title" content="Nur-ul-Haqq LMS"><meta property="og:description" content="Courses, lessons and dashboard for sisters — Nur-ul-Haqq Online Madrasa">
+<meta property="og:image" content="https://nurulhaqq2022-spec.github.io/nur-ul-haqq-kids-game/lms/preview.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(160deg,#fdf6ec,#e8f3ee 55%,#e3ecf7);color:#17352b}
+header{background:linear-gradient(90deg,#0d4d3a,#147a5c);color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;color:#ffe9a8;font-weight:700;letter-spacing:2px}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.card{background:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 6px 24px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.course{border:2px solid #dcebe3;border-radius:16px;padding:16px;background:#fbfefc}
+.course h3{margin:4px 0}.tag{display:inline-block;background:#e7f4ec;color:#0d4d3a;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+button{background:#0d7a5c;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+button.alt{background:#c99a2c}input,select{width:100%;padding:12px;border:2px solid #cfe0d6;border-radius:12px;font-size:16px;margin:6px 0 12px}
+.bar{height:14px;background:#e3ece6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0d7a5c,#c99a2c)}
+.hidden{display:none}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.lesson{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #e5efe9}
+footer{text-align:center;padding:20px;color:#47665a;font-weight:700}
+</style></head><body>
+<header><h1>🌙 Nur-ul-Haqq LMS</h1><p>SISTERS ONLY CLASSES</p><div>நூர்-உல்-ஹக் ஆன்லைன் மதரஸா — கற்றல் தளம்</div></header>
+<div class="wrap">
+
+<section class="card" id="loginCard">
+<h2>👋 Assalamu Alaikum, Sister / அஸ்ஸலாமு அலைக்கும், சகோதரி</h2>
+<p>Login to see your courses, lessons and progress. / உங்கள் பாடங்களையும் முன்னேற்றத்தையும் பார்க்க உள்நுழையுங்கள்.</p>
+<label>Your Name / உங்கள் பெயர்</label><input id="name" placeholder="e.g. Fatima">
+<label>Course / பாடம்</label><select id="courseSel"></select>
+<button onclick="login()">Login / உள்நுழை ▶</button>
+<p style="color:#678">Sample login — your name stays only on this device.</p>
+</section>
+
+<section class="card hidden" id="dash">
+<h2 id="welcome"></h2>
+<div class="row">
+<div class="course"><div class="tag">My Course / என் பாடம்</div><h3 id="myCourse"></h3><div class="bar"><i id="prog" style="width:40%"></i></div><p id="progTxt">40% complete / முடிந்தது</p></div>
+<div class="course"><div class="tag">Next Class / அடுத்த வகுப்பு</div><h3>Live Class — Online</h3><p>Join link will appear here before class, in shaa Allah.</p></div>
+<div class="course"><div class="tag">Announcement / அறிவிப்பு</div><h3>Assalamu Alaikum 🌸</h3><p>Complete today's lesson and quiz to keep your streak!</p></div>
+</div>
+<h3>📚 Lessons / பாடங்கள்</h3><div id="lessons"></div>
+<h3>📝 Quick Quiz / வினாடி வினா</h3>
+<p>Which surah is called “The Opening”? / “தொடக்கம்” என்று அழைக்கப்படும் சூரா எது?</p>
+<div class="row"><button onclick="quiz(this,true)">Al-Fatiha / அல்-ஃபாத்திஹா</button><button class="alt" onclick="quiz(this,false)">Al-Ikhlas / அல்-இக்லாஸ்</button></div>
+<p id="quizMsg" style="font-weight:700"></p>
+<button class="alt" onclick="logout()">Logout / வெளியேறு</button>
+</section>
+
+<section class="card"><h2>📖 Our Courses / எங்கள் பாடங்கள்</h2><div class="grid" id="courses"></div></section>
+
+<section class="card"><h2>🤲 Join Us / எங்களுடன் இணையுங்கள்</h2>
+<p>Daily reminders, quizzes and class announcements on our WhatsApp Channel.</p>
+<a href="https://whatsapp.com/channel/0029Vb7tI0d2P59iRW80yM1q"><button>Join WhatsApp Channel / இணையுங்கள்</button></a></section>
+</div><footer>NUR-UL-HAQQ ONLINE MADRASA • SISTERS ONLY CLASSES</footer>
+<script>
+const COURSES=[["Quran Tilawah","குர்ஆன் திலாவத்","Recite the Quran beautifully with correct pronunciation."],["Tajweed — Basic & Advanced","தஜ்வீத்","Learn the rules of recitation step by step."],["Hifdh","ஹிஃப்த்","Memorise the Quran with a steady daily plan."],["Asmaul Husna Memorization","அஸ்மாஉல் ஹுஸ்னா","Memorise Allah's beautiful names with meanings."],["Ijazah Courses","இஜாஸா","Tuhfatul Athfal • Nadhm an Nailee • Bayqooniyyah"],["Kids Classes","குழந்தைகள் வகுப்புகள்","Quran and Islamic studies for children."],["Spoken English","ஆங்கிலம் பேசுதல்","Speak English with confidence, sisters."],["Seerah — Ar-Raheequl Makhtum","சீரா","Read the life of Prophet Muhammad ﷺ together."],["Hadith Courses","ஹதீஸ்","Learn authentic hadith with understanding."]];
+const LESSONS=[["Lesson 1 — Introduction","அறிமுகம்",1],["Lesson 2 — Foundations","அடிப்படைகள்",1],["Lesson 3 — Practice","பயிற்சி",0],["Lesson 4 — Revision & Quiz","மீள்பார்வை",0]];
+const $=id=>document.getElementById(id);
+$("courses").innerHTML=COURSES.map(c=>`<div class="course"><span class="tag">Online • Tamil + English</span><h3>${c[0]}</h3><div>${c[1]}</div><p>${c[2]}</p><button onclick="pick('${c[0]}')">Enrol / சேருங்கள்</button></div>`).join("");
+$("courseSel").innerHTML=COURSES.map(c=>`<option>${c[0]}</option>`).join("");
+$("lessons").innerHTML=LESSONS.map(l=>`<div class="lesson"><span>${l[0]}<br><small>${l[1]}</small></span><b>${l[2]?"✅ Done":"▶ Start"}</b></div>`).join("");
+function pick(c){$("courseSel").value=c;window.scrollTo({top:0,behavior:"smooth"});$("name").focus()}
+function login(){const n=$("name").value.trim();if(!n){alert("Please write your name / பெயரை எழுதுங்கள்");return}
+localStorage.setItem("nuh_lms",JSON.stringify({n,c:$("courseSel").value}));show()}
+function show(){const s=JSON.parse(localStorage.getItem("nuh_lms")||"null");if(!s)return;
+$("loginCard").classList.add("hidden");$("dash").classList.remove("hidden");
+$("welcome").textContent=`Assalamu Alaikum, ${s.n} 🌸`;$("myCourse").textContent=s.c;window.scrollTo(0,0)}
+function logout(){localStorage.removeItem("nuh_lms");location.reload()}
+function quiz(b,ok){$("quizMsg").textContent=ok?"✅ Correct! Masha Allah 🌟":"❌ Try again, sister 🤲";if(ok){$("prog").style.width="50%";$("progTxt").textContent="50% complete / முடிந்தது"}}
+show();
+</script></body></html>
